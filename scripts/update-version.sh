@@ -57,6 +57,7 @@ check_artifacts() {
 
 if [ "${1:-}" = "--check" ]; then
   node scripts/check-subscription-draft.mjs --checkout-only
+  node scripts/test-checkout-click.mjs
   echo "Version surfaces:"
   current_versions | sed 's/^/  /'
   distinct=$(current_versions | awk '{print $2}' | sort -u)

@@ -195,6 +195,20 @@
     var link = closestLink(event.target);
     if (!link) return;
 
+    var url = safeUrl(link.href);
+    if (url && url.origin === 'https://buy.stripe.com' && url.pathname.length > 1) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'checkout_click', {
+          event_category: 'conversion',
+          event_label: 'GenCatalog annual checkout',
+          page_location: window.location.origin + window.location.pathname,
+          page_referrer: '',
+          transport_type: 'beacon'
+        });
+      }
+      return;
+    }
+
     if ((link.href || '').indexOf('lemonsqueezy.com/checkout') !== -1) {
       link.href = decorateCheckoutUrl(link.href);
     }

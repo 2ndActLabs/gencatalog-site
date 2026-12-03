@@ -1,3 +1,7 @@
+## 2026-12-02 — Rehearse a Stripe Payment Link click
+
+The existing site click handler emitted no checkout event for a Stripe Payment Link. The new branch in analytics.js recognizes the HTTPS buy.stripe.com origin, leaves the purchase URL intact, and emits a single checkout_click with a fixed label and the website page without its query or fragment. It omits the destination, buyer data, referrer and campaign values. The published Subscribe button still points to Lemon. The release check and checkout PR workflow both run scripts/test-checkout-click.mjs against the site script. Coverage includes nested click targets, synthetic email and reference parameters, a download-like fragment, unrelated domains, and existing Lemon attribution and download clicks. The release, crawl and HTML middleware checks passed. This checks the site's explicit event with a local gtag stub. Before cutover, inspect the GA4 property's enhanced-measurement outbound clicks and verify actual tag traffic on an isolated preview. If site PR #83 lands, reconcile its replacement analytics implementation and rerun these checks.
+
 ## 2026-12-02 — Check the website checkout before release
 
 At site main `3b8918e1`, the version and download check passed in an unpublished copy after the homepage Subscribe button was changed to a Stripe sandbox link. The existing subscription draft checker looked for the annual URL anywhere in the homepage, including structured data.
