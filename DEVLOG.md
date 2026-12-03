@@ -1,3 +1,11 @@
+## 2026-12-02 — Check the website checkout before release
+
+At site main `3b8918e1`, the version and download check passed in an unpublished copy after the homepage Subscribe button was changed to a Stripe sandbox link. The existing subscription draft checker looked for the annual URL anywhere in the homepage, including structured data.
+
+`scripts/check-subscription-draft.mjs --checkout-only` checks the actual Subscribe anchor, the subscription link in llms.txt and the priced annual offers on all eleven offer pages. It looks for Stripe test Payment Links, test Checkout Session URLs and the known Lemon staging checkout in the public HTML, both LLM text files, top-level JavaScript and Pages redirects. `scripts/update-version.sh --check` runs it before release artifact checks. The pull-request workflow runs the same checkout check with read-only repository permissions.
+
+Eighteen isolated wrong-destination cases failed as expected, including the button alone and each structured offer separately. The unmodified site passed checkout, crawl freshness, HTML middleware and release checks. Both 5.16.115 installer URLs returned 200. The broader historical subscription draft check still reports the pre-existing mobile footer wording discrepancy. No customer-facing files, purchase settings or destinations changed.
+
 ## 2026-11-24 — App Store launch website update
 
 Daniel approved the ten-file scope, checks, and publication. Prepared from current origin/main in /private/tmp/gencatalog-site-app-store-20261124; the unrelated dirty canonical website checkout is untouched. Files: index.html (launch banner), mobile.html (release copy, metadata and direct App Store actions), get.html (iPhone/iPad App Store handoff including desktop-mode iPad detection), support.html (installation/update/support instructions), release-notes.html (November 24 launch), llms.txt and llms-full.txt (current distribution and prerequisites), sitemap.xml and functions/_middleware.js (matching freshness), and this log. Historical beta release entries remain historical. No desktop or extension version changes.
