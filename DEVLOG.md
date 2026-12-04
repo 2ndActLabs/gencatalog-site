@@ -1,3 +1,13 @@
+## 2026-12-04 — Release desktop 5.16.116 and Stripe checkout for new annual sales
+
+Updated the download and version references, release notes, checkout destinations, billing help, policies, sitemap dates and HTTP validator tests. Existing subscriptions continue with their current provider. Windows remains unsigned.
+
+The private live purchase produced a receipt and a license email confirmed by the buyer. The packaged Mac licensing service accepted the matching key and revalidated after process restart with OS storage. The full refund succeeded and the test subscription was canceled. Stripe delivered the original and replayed paid invoice with HTTP 204. Replay after refund left one revoked key and zero seats. The desktop denied acquisition on revalidation. No existing customers were transferred.
+
+## 2026-12-03 — Prepare new annual purchases through Stripe
+
+Private checkout changes cover the purchase button, structured offers, billing help, privacy, terms, refunds and crawl metadata. Existing buyers can find their current billing provider and request their original key before buying again. The draft check pins the intended production destination, rejects sandbox and retired checkout links and checks billing help. Full draft, middleware, crawl freshness and checkout click checks passed locally. Hold publication for the production purchase and desktop activation test. Refresh release dates and public version surfaces at publication.
+
 ## 2026-12-02 — Rehearse a Stripe Payment Link click
 
 The existing site click handler emitted no checkout event for a Stripe Payment Link. The new branch in analytics.js recognizes the HTTPS buy.stripe.com origin, leaves the purchase URL intact, and emits a single checkout_click with a fixed label and the website page without its query or fragment. It omits the destination, buyer data, referrer and campaign values. The published Subscribe button still points to Lemon. The release check and checkout PR workflow both run scripts/test-checkout-click.mjs against the site script. Coverage includes nested click targets, synthetic email and reference parameters, a download-like fragment, unrelated domains, and existing Lemon attribution and download clicks. The release, crawl and HTML middleware checks passed. This checks the site's explicit event with a local gtag stub. Before cutover, inspect the GA4 property's enhanced-measurement outbound clicks and verify actual tag traffic on an isolated preview. If site PR #83 lands, reconcile its replacement analytics implementation and rerun these checks.

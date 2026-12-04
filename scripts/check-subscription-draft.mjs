@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const annualCheckout = 'https://secondactlabs.lemonsqueezy.com/checkout/buy/33e4fb54-df7e-4135-b850-b7fe008a7ddb';
+const annualCheckout = 'https://buy.stripe.com/eVq8wI5gl8GY1Ygc1H5sA00';
 const legacyCheckoutId = '3b893527-ed40-40b5-8f6f-9451c01f30f1';
 const stagingCheckoutId = '3ea693d3-5e94-46a2-a457-120f0e1c1e44';
 const copyrightNotice = '© 2026 Second Act Labs. All rights reserved.';
@@ -59,6 +59,7 @@ function checkCheckoutLinks() {
   const publicScripts = fs.readdirSync(root).filter(file => file.endsWith('.js'));
   for (const file of [...customerFiles, 'llms-full.txt', '_redirects', ...publicScripts]) {
     const source = read(file);
+    assert.ok(!source.includes('lemonsqueezy.com/checkout/'), file + ' contains a retired checkout');
     assert.ok(!sandboxStripe.test(source), `${file} contains a Stripe sandbox checkout`);
     assert.ok(!source.includes(stagingCheckoutId), `${file} contains the Lemon staging checkout`);
   }
@@ -96,6 +97,14 @@ function checkCheckoutLinks() {
   }
 }
 
+assert.match(annualCheckout, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/, 'Verify the production Stripe Payment Link before release');
+assert.ok(read('support.html').includes('id="billing"'), 'Missing billing section');
+for (const page of ['index.html', 'faq.html', 'terms.html', 'refund.html']) {
+  assert.ok(read(page).includes('href="/support#billing"'), page + ' must direct existing buyers to billing help');
+}
+for (const destination of ['https://app.link.com/', 'https://secondactlabs.lemonsqueezy.com/billing', 'mailto:support@gencatalog.app']) {
+  assert.ok(read('support.html').includes('href="' + destination + '"'), 'Missing billing help destination ' + destination);
+}
 checkCheckoutLinks();
 if (process.argv.includes('--checkout-only')) {
   console.log(`Checkout checks passed for the homepage Subscribe button, llms.txt and ${offerFiles.length} annual offer pages.`);
@@ -171,7 +180,7 @@ assert.ok(faq.includes('one individual and can be used on up to three devices th
 assert.ok(faq.includes('Merchant of Record'));
 assert.ok(faq.includes('rights included with their original purchase'));
 assert.ok(support.includes('Subscription states'));
-assert.ok(support.includes('Renew to keep capturing'));
+assert.ok(support.includes('Keep your existing license key'));
 assert.ok(support.includes('one individual and can be used on up to three devices they personally control'));
 assert.ok(terms.includes('paid-through date'));
 assert.ok(terms.includes('one individual for personal or commercial work on up to three devices they personally control'));

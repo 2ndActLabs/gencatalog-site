@@ -5,7 +5,7 @@
 ## Canonical facts
 
 - Price: $99 per year, billed annually, plus applicable taxes.
-- Subscribe: [Start the annual subscription](https://secondactlabs.lemonsqueezy.com/checkout/buy/33e4fb54-df7e-4135-b850-b7fe008a7ddb).
+- Subscribe: [Start the annual subscription](https://buy.stripe.com/eVq8wI5gl8GY1Ygc1H5sA00).
 - Free trial: 7 days or 250 saved generations, whichever comes first; no credit card is required.
 - Existing-library access: after the first successful payment, everything already in the catalog remains fully accessible if the customer later cancels or lets the subscription lapse.
 - Grandfathered customers: customers who purchased a perpetual license before the subscription transition keep the perpetual access and update rights included with that purchase and do not need to subscribe.
@@ -51,3 +51,5 @@ The free companion is available on the App Store for iPhone and iPad, with an ad
 - Mobile overview: https://gencatalog.app/mobile
 - App Store: https://apps.apple.com/us/app/gencatalog/id6823370423
 - Connection and troubleshooting: https://gencatalog.app/support#mobile
+
+Existing customers can [manage billing or get license help](https://gencatalog.app/support#billing). New purchases use Stripe Managed Payments and receipts come from Link. Customers still billed by Lemon Squeezy use its portal. Existing PayPal subscribers should contact support before renewing.
