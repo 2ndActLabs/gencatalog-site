@@ -1,3 +1,7 @@
+## 2026-12-04 — Homepage recipe wording
+
+Simplified “a clean PNG” to “a PNG” in Share the recipe. Version, checkout, subscription, HTML and crawl checks passed.
+
 ## 2026-12-04 — Clarify who handles billing
 
 Stripe identifies itself as Merchant of Record for Managed Payments at https://stripe.com/privacy. Updated privacy, terms, refunds, FAQ and homepage structured data to distinguish Stripe from the Link receipt customers receive. Linked both providers’ privacy policies and explained existing Lemon Squeezy billing. Strengthened the subscription copy check to catch the previous misidentification.
