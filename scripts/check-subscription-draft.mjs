@@ -191,7 +191,11 @@ assert.ok(refund.includes('What a Refund Changes'));
 assert.ok(refund.includes('After the first successful payment'));
 assert.ok(refund.includes('Merchant of Record'));
 assert.ok(privacy.includes('license.gencatalog.app'));
-assert.ok(privacy.includes('Merchant of Record'));
+for (const page of [home, faq, terms, refund, privacy]) {
+  assert.ok(page.includes('Stripe is the Merchant of Record'));
+  assert.ok(!page.includes('Link appears as the Merchant of Record'));
+}
+assert.ok(privacy.includes('Lemon Squeezy still bills you'));
 
 const getVersion = getPage.match(/var VERSION = '([^']+)'/)?.[1];
 const schemaVersion = home.match(/"softwareVersion":\s*"([^"]+)"/)?.[1];

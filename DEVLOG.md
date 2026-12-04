@@ -1,3 +1,7 @@
+## 2026-12-04 — Clarify who handles billing
+
+Stripe identifies itself as Merchant of Record for Managed Payments at https://stripe.com/privacy. Updated privacy, terms, refunds, FAQ and homepage structured data to distinguish Stripe from the Link receipt customers receive. Linked both providers’ privacy policies and explained existing Lemon Squeezy billing. Strengthened the subscription copy check to catch the previous misidentification.
+
 ## 2026-12-04 — Clarify the checkout change in the 5.16.116 release notes
 
 Named Stripe and Lemon Squeezy, reassured existing buyers that their licenses still work, and kept activation instructions for new subscribers. The sitemap and middleware already use today’s publication date.
