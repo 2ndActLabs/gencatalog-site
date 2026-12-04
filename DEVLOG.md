@@ -1,3 +1,7 @@
+## 2026-12-04 — Clarify the checkout change in the 5.16.116 release notes
+
+Named Stripe and Lemon Squeezy, reassured existing buyers that their licenses still work, and kept activation instructions for new subscribers. The sitemap and middleware already use today’s publication date.
+
 ## 2026-12-04 — Release desktop 5.16.116 and Stripe checkout for new annual sales
 
 Updated the download and version references, release notes, checkout destinations, billing help, policies, sitemap dates and HTTP validator tests. Existing subscriptions continue with their current provider. Windows remains unsigned.
