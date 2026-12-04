@@ -83,3 +83,5 @@ The companion browses an existing desktop library; it is not an AI image generat
 - Mobile overview: https://gencatalog.app/mobile
 - App Store: https://apps.apple.com/us/app/gencatalog/id6823370423
 - Connection and troubleshooting: https://gencatalog.app/support#mobile
+
+Existing customers can [manage billing or get license help](https://gencatalog.app/support#billing). New purchases use Stripe Managed Payments and receipts come from Link. Customers still billed by Lemon Squeezy use its portal. Existing PayPal subscribers should contact support before renewing.

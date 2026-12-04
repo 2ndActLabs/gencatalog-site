@@ -1,0 +1,14 @@
+name: Verify GenCatalog checkout links
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  verify-checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/check-subscription-draft.mjs --checkout-only
+      - run: node scripts/test-checkout-click.mjs

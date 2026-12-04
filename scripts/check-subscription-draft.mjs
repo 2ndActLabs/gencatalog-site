@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const annualCheckout = 'https://secondactlabs.lemonsqueezy.com/checkout/buy/33e4fb54-df7e-4135-b850-b7fe008a7ddb';
+const annualCheckout = 'https://buy.stripe.com/eVq8wI5gl8GY1Ygc1H5sA00';
 const legacyCheckoutId = '3b893527-ed40-40b5-8f6f-9451c01f30f1';
 const stagingCheckoutId = '3ea693d3-5e94-46a2-a457-120f0e1c1e44';
 const copyrightNotice = '© 2026 Second Act Labs. All rights reserved.';
@@ -54,6 +54,63 @@ function walk(value, visit) {
   for (const entry of Object.values(value)) walk(entry, visit);
 }
 
+function checkCheckoutLinks() {
+  const sandboxStripe = /\b(?:buy\.stripe\.com\/test_|checkout\.stripe\.com\/(?:c\/pay|pay)\/cs_test_)/i;
+  const publicScripts = fs.readdirSync(root).filter(file => file.endsWith('.js'));
+  for (const file of [...customerFiles, 'llms-full.txt', '_redirects', ...publicScripts]) {
+    const source = read(file);
+    assert.ok(!source.includes('lemonsqueezy.com/checkout/'), file + ' contains a retired checkout');
+    assert.ok(!sandboxStripe.test(source), `${file} contains a Stripe sandbox checkout`);
+    assert.ok(!source.includes(stagingCheckoutId), `${file} contains the Lemon staging checkout`);
+  }
+
+  const anchors = [...read('index.html').matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+  const buttons = anchors.filter(([, , body]) => /\bsubscribe\b/i.test(body.replace(/<[^>]*>/g, ' ')));
+  assert.ok(buttons.length, 'homepage Subscribe button is missing');
+  for (const [, attributes] of buttons) {
+    const href = attributes.match(/\shref\s*=\s*(["'])(.*?)\1/i)?.[2];
+    assert.equal(href, annualCheckout, 'homepage Subscribe button has the wrong checkout URL');
+  }
+  const subscribeLines = read('llms.txt').split(/\r?\n/).filter(line => /^- Subscribe:/i.test(line));
+  assert.ok(subscribeLines.length, 'llms.txt Subscribe link is missing');
+  for (const line of subscribeLines) {
+    assert.equal(line.match(/\[[^\]]+\]\(([^)]+)\)/)?.[1], annualCheckout, 'llms.txt has the wrong checkout URL');
+  }
+
+  for (const file of offerFiles) {
+    const offers = [];
+    for (const block of jsonLdBlocks(file)) {
+      walk(block, (value) => {
+        if (value['@type'] === 'Offer' && value.price !== undefined) offers.push(value);
+      });
+    }
+    assert.ok(offers.length > 0, `${file} has no priced Offer`);
+    for (const offer of offers) {
+      assert.equal(String(offer.price), '99.00', `${file} has the wrong annual price`);
+      assert.equal(offer.priceCurrency, 'USD', `${file} has the wrong currency`);
+      assert.equal(offer.url, annualCheckout, `${file} has the wrong checkout URL`);
+      assert.equal(offer.priceSpecification?.['@type'], 'UnitPriceSpecification');
+      assert.equal(String(offer.priceSpecification?.price), '99.00');
+      assert.equal(offer.priceSpecification?.priceCurrency, 'USD');
+      assert.equal(offer.priceSpecification?.billingDuration, 'P1Y');
+    }
+  }
+}
+
+assert.match(annualCheckout, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/, 'Verify the production Stripe Payment Link before release');
+assert.ok(read('support.html').includes('id="billing"'), 'Missing billing section');
+for (const page of ['index.html', 'faq.html', 'terms.html', 'refund.html']) {
+  assert.ok(read(page).includes('href="/support#billing"'), page + ' must direct existing buyers to billing help');
+}
+for (const destination of ['https://app.link.com/', 'https://secondactlabs.lemonsqueezy.com/billing', 'mailto:support@gencatalog.app']) {
+  assert.ok(read('support.html').includes('href="' + destination + '"'), 'Missing billing help destination ' + destination);
+}
+checkCheckoutLinks();
+if (process.argv.includes('--checkout-only')) {
+  console.log(`Checkout checks passed for the homepage Subscribe button, llms.txt and ${offerFiles.length} annual offer pages.`);
+  process.exit(0);
+}
+
 const allCustomerCopy = customerFiles.map((file) => `${file}\n${read(file)}`).join('\n');
 const nonHomeCustomerCopy = customerFiles
   .filter((file) => file !== 'index.html')
@@ -85,7 +142,6 @@ assert.equal(
   false,
   'the concise homepage ownership promise must not replace precise lifecycle copy elsewhere'
 );
-assert.equal(allCustomerCopy.includes(stagingCheckoutId), false, 'staging checkout leaked into customer copy');
 
 const footerFiles = fs.readdirSync(root)
   .filter((file) => file.endsWith('.html') && /<footer\b/i.test(read(file)))
@@ -108,11 +164,8 @@ const support = read('support.html');
 const terms = read('terms.html');
 const refund = read('refund.html');
 const privacy = read('privacy.html');
-const llms = read('llms.txt');
 const getPage = read('get.html');
 
-assert.ok(home.includes(annualCheckout), 'homepage annual checkout is missing');
-assert.ok(llms.includes(annualCheckout), 'llms.txt annual checkout is missing');
 assert.ok(home.includes('Your library is always yours.'));
 assert.ok(home.includes('Everything you’ve already captured stays on your computer and remains fully usable forever.'));
 assert.ok(home.includes('GenCatalog continues to receive updates whether or not you renew.'));
@@ -127,7 +180,7 @@ assert.ok(faq.includes('one individual and can be used on up to three devices th
 assert.ok(faq.includes('Merchant of Record'));
 assert.ok(faq.includes('rights included with their original purchase'));
 assert.ok(support.includes('Subscription states'));
-assert.ok(support.includes('Renew to keep capturing'));
+assert.ok(support.includes('Keep your existing license key'));
 assert.ok(support.includes('one individual and can be used on up to three devices they personally control'));
 assert.ok(terms.includes('paid-through date'));
 assert.ok(terms.includes('one individual for personal or commercial work on up to three devices they personally control'));
@@ -149,25 +202,6 @@ assert.ok(getPage.includes(`GenCatalog ${getVersion}`), 'download page visible v
 let jsonLdCount = 0;
 for (const file of customerFiles.filter((name) => name.endsWith('.html'))) {
   jsonLdCount += jsonLdBlocks(file).length;
-}
-
-for (const file of offerFiles) {
-  const offers = [];
-  for (const block of jsonLdBlocks(file)) {
-    walk(block, (value) => {
-      if (value['@type'] === 'Offer' && value.price !== undefined) offers.push(value);
-    });
-  }
-  assert.ok(offers.length > 0, `${file} has no priced Offer`);
-  for (const offer of offers) {
-    assert.equal(String(offer.price), '99.00', `${file} has the wrong annual price`);
-    assert.equal(offer.priceCurrency, 'USD', `${file} has the wrong currency`);
-    assert.equal(offer.url, annualCheckout, `${file} has the wrong checkout URL`);
-    assert.equal(offer.priceSpecification?.['@type'], 'UnitPriceSpecification');
-    assert.equal(String(offer.priceSpecification?.price), '99.00');
-    assert.equal(offer.priceSpecification?.priceCurrency, 'USD');
-    assert.equal(offer.priceSpecification?.billingDuration, 'P1Y');
-  }
 }
 
 const analytics = read('analytics.js');
