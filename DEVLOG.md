@@ -1,3 +1,7 @@
+## 2026-12-08 — Chrome extension 5.152.11
+
+Added the approved Grok chat prompt and button placement notes to release-notes.html and refreshed its sitemap.xml and functions/_middleware.js dates. The Chrome Web Store lists 5.152.11. Desktop downloads are unchanged.
+
 ## 2026-12-04 — Homepage recipe wording
 
 Simplified “a clean PNG” to “a PNG” in Share the recipe. Version, checkout, subscription, HTML and crawl checks passed.
