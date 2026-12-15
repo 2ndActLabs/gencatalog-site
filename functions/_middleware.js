@@ -1,8 +1,8 @@
 const LAST_MODIFIED_BY_PATH = Object.freeze({
   "/": "2026-12-10",
-  "/grok": "2026-12-04",
+  "/grok": "2026-12-15",
   "/arcana": "2026-12-04",
-  "/higgsfield": "2026-12-04",
+  "/higgsfield": "2026-12-15",
   "/midjourney": "2026-12-04",
   "/digen": "2026-12-04",
   "/local-ai-media-import": "2026-12-04",
