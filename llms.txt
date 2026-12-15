@@ -6,10 +6,10 @@
 
 - Price: $99 per year, billed annually, plus applicable taxes.
 - Subscribe: [Start the annual subscription](https://buy.stripe.com/eVq8wI5gl8GY1Ygc1H5sA00).
-- Free trial: 7 days or 250 saved generations, whichever comes first; no credit card is required.
+- Free trial: 7 days or 250 saved generations, whichever comes first; no credit card is required. After the trial, customers can keep browsing and organizing saved work for free. Adding new work requires activation.
 - Existing-library access: after the first successful payment, everything already in the catalog remains fully accessible if the customer later cancels or lets the subscription lapse.
 - Grandfathered customers: customers who purchased a perpetual license before the subscription transition keep the perpetual access and update rights included with that purchase and do not need to subscribe.
-- Desktop platforms: macOS and Windows 10/11.
+- Desktop platforms: macOS 12 or later and Windows 10/11.
 - Mobile companion: iPhone and iPad (iOS/iPadOS), available free on the App Store, with an adaptive layout designed for iPhone Duo. Requires the desktop app and a library to connect.
 - Architecture: local-first, with media and library data stored on the customer's computer or chosen external storage. There is no GenCatalog cloud library or account requirement.
 
@@ -46,7 +46,7 @@ Support depth varies by source. The FAQ and support pages are the canonical sour
 
 ## iPhone and iPad companion
 
-The free companion is available on the App Store for iPhone and iPad, with an adaptive layout designed for iPhone Duo. Requires iOS or iPadOS 18 or later. Explore the included sample library without connecting a computer. Your own library requires GenCatalog for Mac or Windows and an existing library to connect. Browse creations and their available prompts/details, play videos, and explicitly keep selected originals on device for offline use. Favoriting alone does not download an original. A reachable, awake desktop running GenCatalog is required for refresh and unsaved media; remote access requires separate Tailscale configuration. New capture and import remain desktop workflows.
+The free companion is available on the App Store for iPhone and iPad, with an adaptive layout designed for iPhone Duo. Requires iOS or iPadOS 18 or later. Explore the included sample library without connecting a computer. Your own library requires GenCatalog for Mac or Windows and an existing library to connect. Browse creations and their available prompts/details, play videos, and explicitly keep selected originals on device for offline use. Customers can download existing collections for offline use. While connected, they can edit favorites, ratings, tags and existing collection membership. Favoriting alone does not download an original. A reachable, awake desktop running GenCatalog is required for refresh and unsaved media; remote access requires separate Tailscale configuration. New capture and import remain desktop workflows.
 
 - Mobile overview: https://gencatalog.app/mobile
 - App Store: https://apps.apple.com/us/app/gencatalog/id6823370423
