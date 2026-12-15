@@ -1,3 +1,9 @@
+## 2026-12-15 — Desktop 5.16.118
+
+Updated Mac and Windows links, the homepage version, release notes, sitemap and Last-Modified dates. The support guide distinguishes 5.16.118 from earlier versions for watched originals, Vault copies, Trash and duplicate review. The Chrome release notes stay at 5.152.11 until the next store publication is confirmed.
+
+Version check verified both installers over HTTPS. Crawl and HTML checks passed. Local Chromium checked release notes, support search and section links at 390 and 1280 pixels.
+
 ## 2026-12-15 — Desktop and companion support guide
 
 Updated support.html for desktop 5.16.117 and the iPhone and iPad 1.0 listing. Grouped navigation by task, kept existing fragments and ranked support search by topic and terms. Corrected Mac, trial, pairing, Trash and maintenance guidance. Added watched folders, recipe and library workflows, backups, mobile sync, sharing, storage and App Lock. Watched-original removal and duplicate cleanup remain separate desktop issues. Updated both llms references and the support date in sitemap.xml and functions/_middleware.js.
