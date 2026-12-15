@@ -702,7 +702,8 @@
                 <li>Choose <strong>Start watching</strong>. Keep GenCatalog running and the source drive connected.</li>
             </ol>
             <p>To stop watching temporarily, choose <strong>Pause</strong>. After reconnecting a drive, choose <strong>Resume</strong> if paused, then <strong>Rescan</strong> to check for missed files. <strong>Remove</strong> stops watching and leaves existing entries and files in place.</p>
-            <div class="warning"><strong>Protect your originals.</strong> If you want to keep a file in its output folder, avoid <strong>Delete forever</strong>, <strong>Empty Trash</strong> and <strong>Move to Vault</strong> for that item. These actions can remove the original from the watched folder. <a href="#backup">Make a separate backup</a> first.</div>
+            <p>In desktop 5.16.118 and later, <strong>Remove from catalog</strong> leaves the original in its watched folder, even after you empty Trash. The confirmation tells you if a separate library copy will be deleted.</p>
+            <div class="warning"><strong>Using 5.16.117 or earlier?</strong> Update before permanently deleting watched items, emptying Trash or moving them to the Vault. Older versions can remove the original from the watched folder. <a href="#backup">Back up your originals</a> separately.</div>
         </div>
 
         <div class="section" id="popular-grok-workflows" style="margin-bottom:48px;">
@@ -1357,7 +1358,7 @@
             <div class="warning"><strong>Recovery note:</strong> Keep your Vault password and recovery key safe. If both are lost, encrypted Vault contents cannot be recovered.</div>
 
             <h3>Move Items In or Out</h3>
-            <div class="warning"><strong>Using a watched folder?</strong> Moving a creation to the Vault can remove the original from that folder. Moving it back puts a decrypted copy in your catalog. If the original must stay in its source folder, leave it out of the Vault.</div>
+            <p><strong>Watched folders.</strong> Starting with desktop 5.16.118, watched originals stay outside the Vault. To encrypt a separate copy, use <a href="#local-import">Import</a>, choose <strong>Import anyway</strong> if prompted, then move the imported copy to the Vault. The original remains unencrypted in the watched folder. <a href="#watched-folders">Check your version before moving files</a>.</p>
             <p>Use <strong>Move to Vault</strong> on a library item or selected group of items. To restore an item to the normal library, unlock the Vault and choose <strong>Move to Library</strong>. Moving an item out decrypts it and restores it as a regular, unencrypted library item.</p>
         </div>
 
@@ -1385,17 +1386,21 @@
         <div class="section" id="trash">
             <h2>Trash and deletion</h2>
             <p><strong>Delete</strong> moves a library item to <strong>Trash</strong> in the sidebar. To undo it, choose <strong>Restore</strong> on a row, select several rows and choose <strong>Restore selected</strong>, or choose <strong>Restore all</strong>.</p>
-            <div class="warning"><strong>Permanent deletion removes files from disk.</strong> <strong>Delete forever</strong> applies to selected items. <strong>Empty Trash</strong> applies to everything in Trash. Both can delete originals in watched folders. Restore any items you want to keep before emptying Trash.</div>
+            <div class="warning"><strong>Permanent deletion removes library copies from disk.</strong> Restore anything you want to keep before emptying Trash. On desktop 5.16.118 and later, originals linked from <a href="#watched-folders">watched folders</a> stay in place. Update older versions before deleting these items.</div>
             <h3>Why a scan skips a deleted item</h3>
-            <p>GenCatalog adds items sent to Trash to its exclusion list so bulk scans skip them. Restoring an item clears its exclusion. Permanently deleting it keeps the exclusion. Removing files directly in Finder or File Explorer can leave missing items in your catalog.</p>
+            <p>When you delete an item, GenCatalog adds it to the exclusion list so bulk scans skip it. Restoring the item clears its exclusion. Permanent deletion keeps the exclusion. Copies moved by <a href="#duplicates">Review duplicates</a> leave the exclusion list unchanged.</p>
         </div>
 
         <div class="section" id="duplicates">
             <h2>Duplicate detection</h2>
             <p>During a <a href="#local-import">local import</a>, GenCatalog checks for identical file contents. Review skipped files in the import drawer and choose <strong>Import anyway</strong> only if you want another copy.</p>
-            <h3>Cleaning up existing catalog entries</h3>
-            <div class="warning"><strong>Back up your catalog first.</strong> In <strong>Settings → Maintenance</strong>, choosing <strong>Run now</strong> on <strong>Remove duplicates</strong> starts cleanup immediately. <strong>Run all maintenance</strong> includes this step. There is no preview or confirmation. You cannot restore these entries from Trash.</div>
-            <p>Cleanup uses matching source links and generation identifiers to find repeated catalog entries. It keeps the oldest entry in a matching group. If two entries have different notes or tags, review them before running cleanup. <a href="#backup">How to make a backup</a>.</p>
+            <h3>Review identical copies on desktop 5.16.118 and later</h3>
+            <ol>
+                <li>Open <strong>Settings → Maintenance</strong>. Under <strong>Review duplicates</strong>, choose <strong>Scan</strong>. Routine maintenance skips this step.</li>
+                <li>Read the filenames under <strong>Keep</strong> and <strong>Move</strong>. GenCatalog compares file contents and keeps the oldest eligible item in each group. It skips watched originals, private items and files you’ve organized with favorites, tags, ratings, notes or collections.</li>
+                <li>Choose <strong>Cancel</strong> to leave everything in place or <strong>Move to Trash</strong> to move all the listed extra copies. If the files have changed, scan again. To undo the move, <a href="#trash">restore the copies from Trash</a> before emptying it.</li>
+            </ol>
+            <div class="warning"><strong>Using 5.16.117 or earlier?</strong> Update before choosing <strong>Remove duplicates</strong> or <strong>Run all maintenance</strong>. Older versions can remove entries without a preview or a way to restore them from Trash.</div>
         </div>
 
         <div class="section" id="mobile" data-keywords="ios ipados qr code pairing">
