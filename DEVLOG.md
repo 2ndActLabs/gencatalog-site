@@ -1,3 +1,9 @@
+## 2026-12-15 — Desktop and companion support guide
+
+Updated support.html for desktop 5.16.117 and the iPhone and iPad 1.0 listing. Grouped navigation by task, kept existing fragments and ranked support search by topic and terms. Corrected Mac, trial, pairing, Trash and maintenance guidance. Added watched folders, recipe and library workflows, backups, mobile sync, sharing, storage and App Lock. Watched-original removal and duplicate cleanup remain separate desktop issues. Updated both llms references and the support date in sitemap.xml and functions/_middleware.js.
+
+Checked release source, package and listing. Simulated file operations and duplicate and trial checks used no customer data. Local Chromium and WebKit checks covered eight layouts from 320 to 1360 px, 19 search queries, keyboard and pointer navigation, old fragments, mobile cold open and reload. The direct jump fixes an intermittent WebKit reload position with long smooth scrolling. Site crawl, HTML middleware, subscription, checkout, version and download checks passed.
+
 ## 2026-12-10 — Desktop 5.16.117
 
 Updated desktop downloads and release notes for the Catalog overview filter fix. Refreshed homepage and release notes dates.

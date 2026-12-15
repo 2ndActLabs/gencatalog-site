@@ -10,7 +10,7 @@ const LAST_MODIFIED_BY_PATH = Object.freeze({
   "/search-grok-favorites": "2026-12-04",
   "/rescue-your-ai-library": "2026-12-04",
   "/faq": "2026-12-04",
-  "/support": "2026-12-04",
+  "/support": "2026-12-15",
   "/mobile": "2026-12-04",
   "/release-notes": "2026-12-10",
   "/blog-organize-grok-imagine": "2026-07-28",
