@@ -1,3 +1,7 @@
+## 2026-12-15 — Desktop 5.16.118 release notes correction
+
+Removed the anonymous analytics section from the 5.16.118 entry. The duplicate review and watched folder guidance remain unchanged.
+
 ## 2026-12-15 — Desktop 5.16.118
 
 Updated Mac and Windows links, the homepage version, release notes, sitemap and Last-Modified dates. The support guide distinguishes 5.16.118 from earlier versions for watched originals, Vault copies, Trash and duplicate review. The Chrome release notes stay at 5.152.11 until the next store publication is confirmed.
