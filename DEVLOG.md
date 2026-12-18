@@ -1,3 +1,23 @@
+## 2026-12-18 00:28 EST — Desktop 5.16.120 | desktop downloads live and site checks complete
+
+Both installers returned HTTP 200 and their public SHA-256 digests match the release archive. The uploader verified all 12 versioned files and four feeds in both locations. Both updater paths successfully downloaded the full packages after range requests received HTTP 200. No change to delivery configuration. Ran scripts/update-version.sh 5.16.120 to update index.html (hero, structured version and footer), get.html (both downloads and label) and the remaining sitemap dates. Together with the support page, the three changed indexable pages have December 18 sitemap and Last-Modified dates. The download handoff remains noindex. Reread release-notes.html and support.html for customer actions, confirmation and Undo.
+
+The version check passed, including checkout links, click tests and both live installers. Crawl freshness passed for all 27 pages, the HTML validator passed, and isolated WebKit verified both desktop download paths, iPhone routing, the release note, the help link and support search at 1280 and 390 pixels. No Chrome session or live purchase was used. Publish via the normal main deployment and verify the cache purge, production pages, headers and links. The [5.16.120 release record](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.120.md) holds the exact deployment and final live results after merge.
+
+## 2026-12-18 00:06 EST — Desktop 5.16.120 | website verification in progress
+
+Draft checks passed offline in WebKit at 1280 and 390 pixels, including the link to /support#local-import and the “Keep originals” search result. The first check expected a mixed-case date. The site's existing CSS converts dates to uppercase, confirmed by the passing corrected check and screenshots. No site change was needed for this test. See [draft results](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/desktop-5.16.120/site-draft-fixed.log). Both download links remain on 5.16.119 while the desktop installers are being verified.
+
+## 2026-12-18 00:01 EST — Desktop 5.16.120 | draft instructions
+
+Drafted release-notes.html and the Local Media Import section of support.html. Keep originals is selected on each batch. Explained explicit review and confirmation, eligible size and paths, changed files, watched folders, syncing and safe Undo. The HTML validator passed. The December 18 support sitemap date and the three Last-Modified entries are staged locally for the release. The updater script will set the homepage and release-notes sitemap dates after both verified installers are downloadable. No website publication yet.
+
+## 2026-12-17 23:56 EST — Desktop 5.16.120 | release preparation
+
+Preparing the approved Mac and Windows release pages from site revision 903f608. The current 5.16.119 download archive and all four feed objects match. The desktop feature is merged in 2ndActLabs/GrokCatalog#306. No website publication until both new installers, integrity checks and update feeds pass. The desktop release branch is temporarily gated by concurrent iOS work. No changes to that checkout.
+
+Plan to update the local import and Undo instructions in support.html, add a customer-facing release note in release-notes.html, and use scripts/update-version.sh for index.html, get.html and sitemap.xml only after versioned downloads are live. Align the three indexable page dates with functions/_middleware.js. Verify version consistency, checkout, HTML, crawl metadata, the published pages, desktop/mobile layouts and both public links. No Chrome or user catalog interaction.
+
 ## 2026-12-17 — Chrome extension 5.152.13
 
 Daniel submitted 5.152.13. The public Web Store listing showed this version at 03:56 UTC on December 18, still December 17 in New York. The remote shipped/extension/5.152.13 tag points at 3ce6a6a. The tested ZIP matched all 65 source files. Published guidance covers reloading Gemini Library, scrolling to load images, scanning, downloading ready items and backfilling prompts. Desktop 5.16.119 supports the full-size JPEG and PNG files. The sitemap and Last-Modified values already reflect the same local release date.
