@@ -1,3 +1,7 @@
+## 2026-12-17 — Chrome extension 5.152.13
+
+Daniel submitted 5.152.13. The public Web Store listing showed this version at 03:56 UTC on December 18, still December 17 in New York. The remote shipped/extension/5.152.13 tag points at 3ce6a6a. The tested ZIP matched all 65 source files. Published guidance covers reloading Gemini Library, scrolling to load images, scanning, downloading ready items and backfilling prompts. Desktop 5.16.119 supports the full-size JPEG and PNG files. The sitemap and Last-Modified values already reflect the same local release date.
+
 ## 2026-12-17 — Desktop 5.16.119
 
 Updated the Mac and Windows downloads, homepage, structured version, release notes, sitemap and Last-Modified dates. The Gemini note gives the required Chrome version for JPEGs. Hold the Chrome release announcement for a confirmed public listing. Both public installers returned 200. The version, checkout and HTML checks passed. Isolated Chromium confirmed both download targets, homepage versions and the release note at widths 390 and 1280.
