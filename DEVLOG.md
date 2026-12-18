@@ -1,3 +1,27 @@
+## 2026-12-18 09:10 EST — Desktop 5.16.122 | corrected downloads and release note verified
+
+Verified the 5.16.122 files and feeds publicly before using scripts/update-version.sh. Its only changes are the two download targets and displayed version in get.html and the structured data, hero and footer in index.html. release-notes.html now points people who saw the import error in either 5.16.120 or 5.16.121 to the tested fix. The deployed 5.16.120 text and all earlier entries are unchanged. December 18 freshness metadata remains current.
+
+The version and link checks, both checkout checks, crawl dates, HTML validator and isolated desktop and phone WebKit tests passed. Use the reviewed commit on PR #129 and verify the exact production deployment, cache purge, notes, direct downloads and previous help link. [Release report and final deployment record](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.122.md).
+
+## 2026-12-18 08:57 EST — Desktop 5.16.122 | hold the previous unpublished site update
+
+The previous note and links in 07cb651 did not merge. The checkout tracks main alone, so the original identity check stopped before merging PR #129. The exact pushed site commit was subsequently fetched explicitly. Daniel reproduced the failure after updating to 5.16.121. The physical drive, unlike the original disk image, deferred file allocation until flush or close. Confirmed this with synthetic files away from the live catalog. Daniel approved 5.16.122 after testing on that drive, APFS and the packaged apps. Supersede the unpublished note in this same branch. Preserve every deployed entry including 5.16.120 and keep index.html and get.html pending until the versioned files are verified. The production site still links 5.16.120.
+
+## 2026-12-18 08:49 EST — Desktop 5.16.121 | downloads and release note ready
+
+Verified the public Mac and Windows downloads, blockmaps and updater feeds against the final builds at both public paths. The updater test fetched the two expected 5.16.121 payloads with matching hashes. The official update-version.sh 5.16.121 script changed only the three desktop version references each in index.html and get.html. The homepage, release notes and Last-Modified metadata already had the December 18 date. release-notes.html adds only the new entry and preserves the shorter 5.16.120 text and link.
+
+Version check, checkout and click tests, crawl freshness, HTML validation and WebKit passed. Desktop and mobile widths fit, the support link and search work and the Mac and Windows buttons and automatic requests target the verified installers. Check the exact Pages merge and cache purge, then verify production bytes, response dates and rendered pages. [Release evidence and final status](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.121.md).
+
+## 2026-12-18 08:40 EST — Desktop 5.16.121 | release note preview
+
+Checked the 5.16.121 note at 1280 and 390 pixels in isolated WebKit. It names the error, explains when to retry and makes clear that earlier extra copies stay on disk. No overflow or page errors. Confirmed the preceding 5.16.120 link opens the import instructions and that the help search still finds Keep originals. Compared the previous note and all earlier entries against 2420bb2 byte for byte. [Screenshots and results](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/desktop-5.16.121/site-draft.log) are stored with the release evidence. The production version is still 5.16.120. Hold site links until installer verification.
+
+## 2026-12-18 08:30 EST — Desktop 5.16.121 | exFAT import correction
+
+Daniel approved the desktop hotfix and accompanying website changes. Started from 2420bb2 with the revised 5.16.120 entry intact. Drafted just the 5.16.121 note in release-notes.html. Explain the exFAT error, how retries handle files already cataloged, and that earlier extras are left in place. Do not change the import help, pricing or other releases. Both indexable pages already have the December 18 date in sitemap.xml and functions/_middleware.js. Hold index.html and get.html for the official version script after both downloads are live. Run version, checkout, freshness, HTML and WebKit checks before publication and check the public site after deployment.
+
 ## 2026-12-18 00:42 EST — Desktop 5.16.120 | simplify the release note
 
 The desktop release and website PR #127 were published and verified on December 18. Daniel found the new release note awkward and approved the shorter draft. The live entry matched c1f9b7f. The previous wording described the import controls before explaining the new option. Change only the 5.16.120 block in release-notes.html and this log. Lead with moving original files to the Trash or Recycle Bin from GenCatalog, preserve the confirmation and matching-copy safeguards, and leave the instructions in /support#local-import. Retain the existing version, December 18 dates, anchor and earlier entries. No change to downloads or app behavior.
