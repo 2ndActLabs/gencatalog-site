@@ -1,3 +1,7 @@
+## 2026-12-17 — Desktop 5.16.119
+
+Updated the Mac and Windows downloads, homepage, structured version, release notes, sitemap and Last-Modified dates. The Gemini note gives the required Chrome version for JPEGs. Hold the Chrome release announcement for a confirmed public listing. Both public installers returned 200. The version, checkout and HTML checks passed. Isolated Chromium confirmed both download targets, homepage versions and the release note at widths 390 and 1280.
+
 ## 2026-12-15 — Desktop 5.16.118 release notes correction
 
 Removed the anonymous analytics section from the 5.16.118 entry. The duplicate review and watched folder guidance remain unchanged.
