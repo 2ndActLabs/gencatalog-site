@@ -686,9 +686,19 @@
                 <li><strong>Images:</strong> JPG, JPEG, PNG, WEBP, GIF, and AVIF</li>
             </ul>
 
+            <h3>Keep or move originals after import</h3>
+            <p>Starting in 5.16.120, the import review window offers a choice for each batch. <strong>Keep originals</strong> is always selected at first. Closing the window or clicking <strong>Apply changes</strong> leaves the originals in place.</p>
+            <ol>
+                <li>Under <strong>Original files</strong>, choose <strong>Move to Trash</strong> on Mac or <strong>Move to Recycle Bin</strong> on Windows.</li>
+                <li>Check the number of eligible files and their combined size. Expand the list to see the original file paths.</li>
+                <li>Click <strong>Review move…</strong> and confirm. Choose <strong>Cancel</strong> to keep the originals.</li>
+            </ol>
+            <p>GenCatalog checks that each original still matches its library copy. It skips changed files, linked files, files in watched folders and anything that failed to import. If a move fails, check the result beside that file. GenCatalog never falls back to permanent deletion.</p>
+            <p>Moving a file from a synced folder may also remove it from your other devices. To put a moved original back, use Trash or the Recycle Bin before you empty it.</p>
+
             <h3>Duplicates and Undo</h3>
             <p>GenCatalog checks exact file hashes during import. If the same file is already in your catalog, it is skipped by default. You can still choose <strong>Import anyway</strong> from the review drawer when you intentionally want another copy.</p>
-            <p>If you import the wrong batch, click <strong>Undo</strong> from the import toast. GenCatalog removes the just-imported items and their copied files from the catalog.</p>
+            <p>If you import the wrong batch, click <strong>Undo</strong> in the import notification while it’s available. GenCatalog removes a library copy only if it can verify the original is still in place and matches. Undo won’t remove the remaining library copy after you move an original.</p>
 
             <div class="tip"><strong>Tip:</strong> For xAI/Grok API videos, download the file before leaving the console page, then import it into GenCatalog. The imported copy stays in your local library and can be tagged or labeled like any other saved generation.</div>
         </div>
