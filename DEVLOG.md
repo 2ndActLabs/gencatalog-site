@@ -1,3 +1,13 @@
+## 2026-12-18 09:10 EST — Desktop 5.16.122 | corrected downloads and release note verified
+
+Verified the 5.16.122 files and feeds publicly before using scripts/update-version.sh. Its only changes are the two download targets and displayed version in get.html and the structured data, hero and footer in index.html. release-notes.html now points people who saw the import error in either 5.16.120 or 5.16.121 to the tested fix. The deployed 5.16.120 text and all earlier entries are unchanged. December 18 freshness metadata remains current.
+
+The version and link checks, both checkout checks, crawl dates, HTML validator and isolated desktop and phone WebKit tests passed. Use the reviewed commit on PR #129 and verify the exact production deployment, cache purge, notes, direct downloads and previous help link. [Release report and final deployment record](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.122.md).
+
+## 2026-12-18 08:57 EST — Desktop 5.16.122 | hold the previous unpublished site update
+
+The previous note and links in 07cb651 did not merge. The checkout tracks main alone, so the original identity check stopped before merging PR #129. The exact pushed site commit was subsequently fetched explicitly. Daniel reproduced the failure after updating to 5.16.121. The physical drive, unlike the original disk image, deferred file allocation until flush or close. Confirmed this with synthetic files away from the live catalog. Daniel approved 5.16.122 after testing on that drive, APFS and the packaged apps. Supersede the unpublished note in this same branch. Preserve every deployed entry including 5.16.120 and keep index.html and get.html pending until the versioned files are verified. The production site still links 5.16.120.
+
 ## 2026-12-18 08:49 EST — Desktop 5.16.121 | downloads and release note ready
 
 Verified the public Mac and Windows downloads, blockmaps and updater feeds against the final builds at both public paths. The updater test fetched the two expected 5.16.121 payloads with matching hashes. The official update-version.sh 5.16.121 script changed only the three desktop version references each in index.html and get.html. The homepage, release notes and Last-Modified metadata already had the December 18 date. release-notes.html adds only the new entry and preserves the shorter 5.16.120 text and link.
