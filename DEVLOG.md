@@ -1,3 +1,18 @@
+## 2026-12-20 EST — 5.16.123 website published and verified
+
+Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.
+Its exact production deployment and cache purge passed in Actions run
+50662769711. Actual live WebKit at 1280/390 widths confirmed homepage hero,
+footer/structured version, /get Mac and Windows URLs, App polish note and no
+page errors. Version 5.16.123 agrees with all four public updater feeds and
+verified artifacts. Earlier release entries and remaining notes-page bytes
+are unchanged. No pricing/checkout/support/privacy behavior changed. Detailed
+public download/update proof is in the paired desktop release evidence folder.
+This is a documentation-only completion record over the already verified live
+payload; Git closeout remains. Preserve the original dirty/stale canonical
+checkout and unrelated branches. Retire only this task's clean temporary clone
+after proving the merged source is on origin/main.
+
 ## 2026-12-20 EST — Desktop 5.16.123 site verified locally; publication next
 
 Final installers, ZIP, blockmaps and four feeds are public and verified at both
