@@ -1,3 +1,32 @@
+## 2026-12-20 EST — Desktop 5.16.123 site verified locally; publication next
+
+Final installers, ZIP, blockmaps and four feeds are public and verified at both
+download layouts. Official release verification passed all 16 URLs. Independent
+Mac/Windows updater downloads passed from isolated 5.16.122 caches and matched
+the final archives; no installed user app was changed. Only then ran the official
+update-version.sh 5.16.123 and --check. Checkout links/clicks, crawl freshness
+(27 URLs/pages), HTML validator and isolated WebKit at 1280/390 widths passed.
+The new note is only App polish / General improvements and refinements throughout
+the app. Earlier release entries are unchanged. Files: index.html, get.html,
+release-notes.html, sitemap.xml, functions/_middleware.js (freshness dates for
+the homepage/release notes), and DEVLOG.md. No pricing or payment changes.
+Next: merge tested release PR, verify exact Pages deployment/cache purge and
+live homepage/downloads/notes; preserve all pre-existing canonical edits.
+Evidence: /Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-19/desktop-5.16.123/.
+
+## 2026-12-20 EST — Desktop 5.16.123 release surfaces prepared; not published
+
+Daniel approved receiver-first deployment followed by desktop release. Prepared
+an isolated clone at origin/main b3910b0 after linked checkout repeatedly stalled
+on the old local object store. Interrupted only the task-created restore and
+removed only its partial checkout with no unique commits; existing dirty main,
+other worktrees and changes remain untouched. Its no-commit reserved branch may
+remain until final closeout. Added App polish release note only. Hold all version
+and download changes until verified installers are public, then use the official
+version script, update crawl freshness, run release/HTML/checkout checks and
+inspect desktop/mobile pages. No pricing, checkout, support or telemetry copy
+changes are authorized here. Preserve earlier notes byte for byte.
+
 ## 2026-12-18 09:10 EST — Desktop 5.16.122 | corrected downloads and release note verified
 
 Verified the 5.16.122 files and feeds publicly before using scripts/update-version.sh. Its only changes are the two download targets and displayed version in get.html and the structured data, hero and footer in index.html. release-notes.html now points people who saw the import error in either 5.16.120 or 5.16.121 to the tested fix. The deployed 5.16.120 text and all earlier entries are unchanged. December 18 freshness metadata remains current.
