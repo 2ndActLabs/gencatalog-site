@@ -1,5 +1,5 @@
 const LAST_MODIFIED_BY_PATH = Object.freeze({
-  "/": "2026-12-18",
+  "/": "2026-12-20",
   "/grok": "2026-12-15",
   "/arcana": "2026-12-04",
   "/higgsfield": "2026-12-15",
@@ -12,7 +12,7 @@ const LAST_MODIFIED_BY_PATH = Object.freeze({
   "/faq": "2026-12-04",
   "/support": "2026-12-18",
   "/mobile": "2026-12-04",
-  "/release-notes": "2026-12-18",
+  "/release-notes": "2026-12-20",
   "/blog-organize-grok-imagine": "2026-07-28",
   "/blog-grok-favorites-disappeared": "2026-12-15",
   "/blog-download-grok-imagine-favorites": "2026-10-05",
