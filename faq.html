@@ -363,7 +363,7 @@
         "name": "What platforms does GenCatalog support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "GenCatalog currently supports local media import, ComfyUI output imports, Grok Imagine, Arcana Labs, Gemini, ChatGPT/GPT Image, Rogue Studio library imports, Dzine project scans, Higgsfield, Midjourney, Digen, and limited Venice.ai chat-page capture. ComfyUI support works through local import by reading embedded prompt and workflow metadata from files when available."
+          "text": "GenCatalog currently supports local media import, ComfyUI output imports, Grok Imagine, Arcana Labs, Gemini, ChatGPT/GPT Image, Rogue Studio library imports, Dzine project scans, Higgsfield, Midjourney, Digen, and Venice.ai Library and Studio. In Venice, you can save individual generations or scan for new images and videos in bulk. ComfyUI support works through local import by reading embedded prompt and workflow metadata from files when available."
         }
       },
       {
@@ -499,15 +499,39 @@
         "name": "Does GenCatalog support Venice.ai?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, with limited chat-page support. GenCatalog can save visible image and video generations from Venice.ai chats, including prompt and model details when Venice exposes them on the page. Public feed capture and bulk import are not included."
+          "text": "Yes. You can save individual images and videos or scan your Venice Library for generations from Studio and Chat. To save just one result, click the GenCatalog bookmark on its tile or open the result and click its bookmark."
         }
       },
       {
         "@type": "Question",
-        "name": "Why do Venice.ai videos need to be played before saving?",
+        "name": "How do I save several Venice generations at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Venice.ai does not always render the video element until playback starts. Press play first so the GenCatalog save badge can attach to the rendered video and save it correctly."
+          "text": "With GenCatalog running, open your full Venice Library and choose Scan Library in the Chrome extension. To check just your Studio projects, open Venice Studio and choose Scan Studio. Check how many new originals are ready, then click Save New. GenCatalog skips generations you’ve already saved or deleted, along with previews, uploads, references and public feed posts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to play each Venice video before saving it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Library and Studio can save videos without playing each one. In an older Chat conversation, starting playback can help if the video’s bookmark hasn’t appeared. You can also save the video from your Venice Library."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does GenCatalog say a Venice original is unavailable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Venice may still show a thumbnail when it can’t open the original. GenCatalog skips that item. If Venice needs permission, open Storage in Venice Studio, choose Allow access and scan again. If that doesn’t help, see the Venice troubleshooting steps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which details does GenCatalog save with a Venice generation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GenCatalog keeps the prompt and model when Venice provides them. You may also get the seed, dimensions and creation date. If you edit a prompt or model in GenCatalog, saving the same Studio result again keeps your changes."
         }
       },
       {
@@ -620,7 +644,7 @@
                     <li><a href="/higgsfield"><span class="platform-tag tag-higgsfield">Higgsfield</span></a> — Full support including individual saves, bulk saves, model/preset capture, and metadata extraction</li>
                     <li><a href="/midjourney"><span class="platform-tag tag-midjourney">Midjourney</span></a> — Individual saves and full library scan; captures prompt, model version, and all parameters (--ar, --chaos, --sref, --cref, seed, etc.)</li>
                     <li><a href="/digen"><span class="platform-tag tag-digen">Digen</span></a> — Individual saves with bulk download support</li>
-                    <li><span class="platform-tag tag-venice">Venice.ai</span> — Limited chat-page support for visible image and video generations, including prompt and model capture when available on the page</li>
+                    <li><a href="#venice"><span class="platform-tag tag-venice">Venice.ai</span></a> — Save one generation or scan Library and Studio for new images and videos with available prompts and models</li>
                 </ul>
                 <p>More platforms are planned for future updates.</p>
             </div>
@@ -663,7 +687,7 @@
                     <li>Launch GenCatalog — on first run, it will ask you to choose a folder where your media will be stored</li>
                     <li>Install the Chrome extension from the Chrome Web Store</li>
                     <li>Make sure GenCatalog is running (you'll see it in your menu bar (Mac) or system tray (Windows))</li>
-                    <li>Browse to Grok Imagine, Arcana Labs, Gemini, ChatGPT/GPT Image, Rogue Studio, Dzine, Higgsfield, Midjourney, Digen, or a supported Venice.ai chat page — platform-specific controls will appear automatically</li>
+                    <li>Browse to Grok Imagine, Arcana Labs, Gemini, ChatGPT/GPT Image, Rogue Studio, Dzine, Higgsfield, Midjourney, Digen, or Venice.ai. The extension shows the controls for that platform. For Venice bulk scans, open Library or Studio.</li>
                     <li>To add media you already downloaded, including ComfyUI output folders, click <strong>Import</strong> in the desktop app or drag supported files into the GenCatalog window</li>
                 </ol>
                 <div class="tip"><strong>Tip:</strong> GenCatalog runs a local server in the background. The extension communicates with it to save your content, so if the popup cannot connect, make sure the desktop app is open.</div>
@@ -1143,37 +1167,36 @@
         <div class="faq-item">
             <button class="faq-q">Does GenCatalog support Venice.ai?<span class="faq-icon">+</span></button>
             <div class="faq-a">
-                <p>Yes, with limited chat-page support. GenCatalog can save visible image and video generations from Venice.ai chats, including prompt and model details when Venice exposes them on the page.</p>
-                <p>Venice.ai support is intended for saving your own visible chat generations into your local GenCatalog library. Public feed capture and bulk import are not included.</p>
+                <p>Yes. You can save individual images and videos or scan your Venice Library for generations from Studio and Chat. To save just one result, click the GenCatalog bookmark on its tile or open the result and click its bookmark.</p>
             </div>
         </div>
 
         <div class="faq-item">
-            <button class="faq-q">How do I save Venice.ai images and videos?<span class="faq-icon">+</span></button>
+            <button class="faq-q">How do I save several Venice generations at once?<span class="faq-icon">+</span></button>
             <div class="faq-a">
-                <ol>
-                    <li>Open a Venice.ai chat page.</li>
-                    <li>Scroll to the visible image or video generation you want to keep.</li>
-                    <li>For videos, press play first so Venice renders the video element.</li>
-                    <li>Click the GenCatalog save badge on the image, video, or generation preview.</li>
-                </ol>
-                <p>The saved item is stored locally in GenCatalog with the media file and any prompt or model details GenCatalog can read from the page.</p>
+                <p>With GenCatalog running, open your full Venice Library and choose <strong>Scan Library</strong> in the Chrome extension. To check just your Studio projects, open Venice Studio and choose <strong>Scan Studio</strong>.</p>
+                <p>Check how many new originals are ready, then click <strong>Save New</strong>. GenCatalog skips generations you’ve already saved or deleted, along with previews, uploads, references and public feed posts.</p>
             </div>
         </div>
 
         <div class="faq-item">
-            <button class="faq-q">Why do Venice.ai videos need to be played before saving?<span class="faq-icon">+</span></button>
+            <button class="faq-q">Do I need to play each Venice video before saving it?<span class="faq-icon">+</span></button>
             <div class="faq-a">
-                <p>Venice.ai does not always render the actual video element until playback starts. Pressing play gives GenCatalog a rendered video target to attach the save badge to and capture correctly.</p>
-                <p>If you do not see a save badge on a Venice.ai video, play the video once, then look for the badge again.</p>
+                <p>No. Library and Studio can save videos without playing each one. In an older Chat conversation, starting playback can help if the video’s bookmark hasn’t appeared. You can also save the video from your Venice Library.</p>
             </div>
         </div>
 
         <div class="faq-item">
-            <button class="faq-q">What metadata does GenCatalog capture from Venice.ai?<span class="faq-icon">+</span></button>
+            <button class="faq-q">Why does GenCatalog say a Venice original is unavailable?<span class="faq-icon">+</span></button>
             <div class="faq-a">
-                <p>GenCatalog saves the visible image or video file, source platform, save date, and local catalog metadata. It also captures prompt text and model details when Venice exposes them near the visible chat generation.</p>
-                <p>Because Venice.ai page layouts can vary, some older or partially rendered items may save with less metadata than newly visible generations.</p>
+                <p>Venice may still show a thumbnail when it can’t open the original. GenCatalog skips that item. If Venice needs permission, open <strong>Storage</strong> in Venice Studio, choose <strong>Allow access</strong> and scan again. If that doesn’t help, see the <a href="/support#venice-originals">Venice troubleshooting steps</a>.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-q">Which details does GenCatalog save with a Venice generation?<span class="faq-icon">+</span></button>
+            <div class="faq-a">
+                <p>GenCatalog keeps the prompt and model when Venice provides them. You may also get the seed, dimensions and creation date. If you edit a prompt or model in GenCatalog, saving the same Studio result again keeps your changes.</p>
             </div>
         </div>
     </div>

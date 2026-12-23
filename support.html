@@ -34,6 +34,20 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://gencatalog.app/support",
+    "name": "GenCatalog Support",
+    "hasPart": {
+      "@type": "WebPageElement",
+      "url": "https://gencatalog.app/support#venice",
+      "name": "Venice.ai",
+      "description": "Save one image or video, or scan your Venice Library for new generations from Studio and Chat."
+    }
+  }
+  </script>
     <style>
         :root {
             --bg: #0d0f13;
@@ -1128,33 +1142,49 @@
             </ul>
         </div>
 
-        <div class="section" id="venice">
+        <div class="section" id="venice" data-keywords="venice venice.ai bulk scan studio originals">
             <h2>Venice.ai</h2>
-            <p class="section-desc">Limited support for saving visible generations from Venice.ai chat pages.</p>
-            <div class="platform-badge badge-venice">✓ venice.ai/chat</div>
+            <p class="section-desc">Save one image or video, or scan your Venice Library for new generations from Studio and Chat.</p>
+            <div class="platform-badge badge-venice">✓ venice.ai</div>
 
-            <h3>Saving Chat Items</h3>
-            <p>Open a Venice.ai chat and scroll to the generation you want to keep. A GenCatalog save badge appears on visible image generations, and on video generations after the video has rendered on the page.</p>
-            <p>Click the badge to save the image or video into your local GenCatalog library. GenCatalog captures prompt and model details when Venice exposes them near the visible generation.</p>
+            <h3>Save images and videos in bulk</h3>
+            <p>Open GenCatalog on your computer and sign in to Venice in Chrome. Use <a href="/release-notes#desktop-5-16-124">GenCatalog 5.16.124</a> and <a href="/release-notes#extension-5-152-14">Chrome Extension 5.152.14</a> or later. If Venice was open when you updated, reload the tab.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        <strong>Choose where to scan</strong>
+                        <p>Open your full Venice Library to include images and videos from Studio and Chat. To check just your Studio projects, open Venice Studio.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        <strong>See what’s new</strong>
+                        <p>Click the GenCatalog icon in Chrome, then choose <strong>Scan Library</strong> or <strong>Scan Studio</strong>. You’ll see how many new originals are ready. Scanning alone doesn’t save anything.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        <strong>Click Save New</strong>
+                        <p>This button appears when new originals are ready. Click it to save them to your local library. Keep the Venice tab on the same page. You can close the extension popup and reopen it to check progress.</p>
+                    </div>
+                </div>
+            </div>
+            <p>Need a break? Click <strong>Stop</strong> and scan again later. The files you’ve saved stay in your library. Future scans skip generations you’ve already saved or deleted from GenCatalog.</p>
 
-            <h3>Videos Need to Be Played First</h3>
-            <p>For Venice.ai videos, press play before saving. Venice does not always render the video element until playback starts, so GenCatalog may not have a media target to attach to until the video has been played once.</p>
+            <h3>Save just one generation</h3>
+            <p>Click the GenCatalog bookmark on a Library or Studio tile, or open the result and click its bookmark. GenCatalog may open the result to get the original. You don’t need to play each video first.</p>
+            <p>In an older Chat conversation, look for the bookmark on the generated image or video. If a video’s bookmark is missing, try playing it once or open your Venice Library.</p>
 
-            <h3>What Gets Saved</h3>
-            <ul style="margin: 8px 0 0 20px; color: var(--t2); font-size: 14px; line-height: 2;">
-                <li>The visible image or video file</li>
-                <li>Prompt text when Venice exposes it on the chat page</li>
-                <li>Model details when they are visible or recoverable from the page</li>
-                <li>Source platform, save date, and local catalog metadata</li>
-            </ul>
+            <h3>What comes with the original?</h3>
+            <p>GenCatalog saves the prompt and model Venice provides for each generation. When available, it also keeps details like the seed, dimensions and creation date. Separate Studio takes keep their own entries. Saving a take again preserves your edits to its prompt and model.</p>
+            <p>Bulk scans skip previews, reference images, uploads and public feed posts.</p>
 
-            <h3>Current Limits</h3>
-            <ul style="margin: 8px 0 0 20px; color: var(--t2); font-size: 14px; line-height: 2;">
-                <li>Venice.ai support is chat-page only. Public feed capture and bulk import are not included.</li>
-                <li>For videos, press play first so the save badge can attach to the rendered video.</li>
-                <li>Prompt and model capture depend on what Venice exposes in the visible chat layout.</li>
-                <li>Saved Venice items stay local in GenCatalog, just like your other catalog media.</li>
-            </ul>
+            <h3 id="venice-originals">Why are some originals unavailable?</h3>
+            <p>Venice can show a thumbnail even when it can’t open the original. If GenCatalog can’t verify the full image or video, it skips that item.</p>
+            <p>Make sure the folder with your originals is available. If Venice asks for permission, open <strong>Storage</strong> in Venice Studio and choose <strong>Allow access</strong>. Then scan again. If one item still won’t save, open the original in Venice and try its bookmark.</p>
         </div>
 
         <div class="section" id="midjourney">

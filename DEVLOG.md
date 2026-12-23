@@ -1,3 +1,62 @@
+## 2026-12-23 09:40 EST — Venice guides and search data tested locally
+
+Compared shipped/extension/5.152.14 with the current extension sources.
+Verified Library includes Studio and Chat, Studio scans across projects,
+scanning precedes Save New, original media checks, exclusions, stopping,
+the older Chat badge case and the actual Storage / Allow access message.
+Direct public baselines matched the two old pages and their JSON-LD.
+
+Updated only the Venice section and a WebPage / WebPageElement description
+in support.html. The guide now covers setup, the scan and save steps,
+single saves, personal edits, exclusions and original-file recovery. The
+FAQ has five visible Venice answers mirrored in FAQPage JSON-LD, corrected
+platform and setup copy and a link straight to /support#venice-originals.
+Kept the existing #venice targets, both breadcrumbs and old release links.
+Only /support and /faq dates changed in sitemap.xml and functions/_middleware.js.
+Used the existing numbered steps, question buttons and heading offsets.
+The creator-facing copy follows brand/BRAND-VOICE.md and separates the
+count shown before saving from the action that writes files.
+
+The initial offline browser dependency command resolved a parent manifest
+and stopped on an unrelated cache miss. A private test directory with its
+own package manifest and an explicit prefix used cached Playwright 1.61.1.
+The first browser check flagged a five-pixel difference from the open FAQ
+icon rotation. Confirmed the same effect on the prior page, retained its
+styling and measured label clearance, screen bounds and icon size separately.
+All six Chromium and WebKit runs at 1280, 390 and 320 passed five question
+toggles, keyboard controls, direct links, support search and layout checks.
+Reviewed narrow and wide renders. Exact answer parity, 25 unique structured
+FAQ entries, prior breadcrumbs, other FAQ questions, two dates, checkout
+clicks, both public installers, 27-page crawl freshness, HTML validator
+and git diff checks passed. Run the final checks and verify both pages
+after the matching production deployment and cache purge.
+
+## 2026-12-23 09:35 EST — Venice support and FAQ publication
+
+Daniel approved updating and publishing the Venice instructions on both
+pages, including structured data for search. Started from clean site main
+44422c8fd1128fa71f00d3a31593b6b79a7b9f5c in /private/tmp/gencatalog-venice-help-20261223.
+The existing checkout has unrelated edits and a local commit. Leave it
+alone. The baseline is the prior Venice-support-review.md and the shipped
+Chrome 5.152.14 tag at 824501e with desktop 5.16.124.
+
+Scope is support.html, faq.html, their two dates in sitemap.xml and
+functions/_middleware.js, and this log. Keep both #venice anchors.
+The old text promises only Chat, denies bulk scan and requires video
+playback. Verify actual actions, original-only behavior, exclusions and
+recovery against shipped code. Include clear scan steps, one-off saves,
+available details and folder access. Mirror the visible Venice FAQ in
+FAQPage JSON-LD, update the general platform references and describe
+the Support section while preserving breadcrumbs. No other product or
+marketing changes. Existing llms.txt and llms-full.txt link to /faq#venice.
+
+Check the actual controls and published versions, schema parity, other
+platforms, links, Support search and FAQ interactions on narrow and wide
+screens. Verify versions, checkout, crawl freshness, HTML validator, PR
+checks, exact production deployment, cache purge and live pages. Use
+isolated browser sessions with public site content only. Evidence in
+/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-23/venice-help/.
+
 ## 2026-12-23 09:04 EST — Public Chrome and desktop notes verified
 
 Website PR #136 merged as 6df5053ba3e635f9f5833c3045e171799519d13e.
