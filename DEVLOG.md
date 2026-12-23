@@ -64,6 +64,43 @@ check schema, date pairs, version, both installers, privacy and checkout.
   HTTP 200. Six deliberate regressions in temporary copies failed validation
   as expected, including the former FAQ answers and missing save limit.
 
+### 22:15 EST | Review handoff, GC-EXP-001 and GC-SRC-002
+
+- No README existed. Added a short GitHub entry point in `.github/README.md`
+  and one checklist in `AGENTS.md`. It explains source ownership, content
+  and schema review, checkout and analytics limits, manual release work,
+  both freshness dates and what CI and Pages actually do. Replaced the old
+  deployment-date rule with the checker’s UTC dirty-file and Git committer
+  date behavior. Release notes and Last-Modified still need human review.
+- The default branch has two workflows. The PR workflow reads contents
+  and tests checkout, including draft updates. The old standalone privacy
+  workflow is absent from main and the revised #83. The main push or
+  manual workflow verifies and purges after Pages. A draft is no preview
+  safeguard. Keep contributors read-only pending separate approval. Prefer
+  a fork with a trusted scope check and human review. No settings changed.
+- GC-EXP-001 stays on hold. Replayed live HTML with the original scripts in
+  WebKit and Chromium while intercepting installer and analytics traffic.
+  iPhone and both iPad modes reach the App Store from /get and can choose
+  /mobile. There is no automatic redirect loop. From /mobile, support,
+  setup and /get lead back to the same mobile choices. Mac and Windows
+  start one matching 5.16.123 installer and offer the other. Manual mode
+  suppresses the automatic request. Android asks for a computer. Consider
+  a copyable desktop address beside the desktop requirement. No route edits.
+- GC-SRC-002 at 98a1aa2 has the five reported locations in the page source
+  at 41, 85, 135, 157 and 189. No proposed diff was supplied to apply.
+  Review FAQ text alongside the visible claims, preserve the annual Offer,
+  breadcrumbs, support target and download attributes, then test the
+  inline device behavior. On the actual change, pair sitemap.xml lines
+  46–47 with functions/_middleware.js line 9. Neither this route’s dates
+  nor the page were edited. No copy was recreated.
+- Content commit f5e69b1 passes committed freshness. Local merge simulations
+  with #83 at 7e80eb6 produced the same tree in both orders. The combined
+  crawl, middleware, 32-file commercial, JSON-LD, checkout, privacy, XML,
+  release and intercepted browser checks passed. Both installers returned
+  200. Reviewed the final diff for unrelated files. Submit the documentation
+  with GC-DOC-001 as a draft, skip the Pages preview and verify GitHub CI
+  and the existing production revision. Publication remains separate.
+
 ## 2026-12-20 EST — 5.16.123 website published and verified
 
 Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.
