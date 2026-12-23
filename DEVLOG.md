@@ -1,3 +1,38 @@
+## 2026-12-23 08:47 EST — Desktop 5.16.124 site release verified locally
+
+All 12 versioned public files and maps matched the signed release folder.
+After comparing all prior rollback feeds, the four new public feeds matched
+and the 16-URL check passed at 13:47:03 UTC. Isolated macOS and Windows
+updater downloads from 5.16.123 matched 5.16.124 using full-file fallback
+on HTTP 200 for range requests. No installation on Daniel's machine.
+
+After both public installer links returned 200, ran scripts/update-version.sh
+5.16.124 and --check. index.html and get.html contain only the six version
+replacements. Updated the homepage and release notes dates in sitemap.xml
+and functions/_middleware.js. Added the Venice entry in release-notes.html.
+Removing that one new article reproduces the previous file exactly. Checked
+customer wording and held the Chrome release note for confirmed publication.
+Checkout and click tests, 27-page crawl freshness, HTML validator, git diff
+--check and local WebKit 1280/390 passed. Visually checked both widths.
+No changes to pricing, checkout code or other copy. Publish this site change,
+verify the matching deployment, cache purge and live links. Evidence in the
+paired GenCatalog-artifacts/2026-12-23/desktop-5.16.124/ directory.
+
+## 2026-12-23 08:37 EST — Desktop 5.16.124 release preparation
+
+Daniel authorized the Mac and Windows release. Prepare the download links,
+homepage version, a customer-facing Venice save note and crawl dates in a
+clean temporary clone at /private/tmp/gencatalog-site-release-5-16-124.
+Started at 98a1aa28e6ef37b9f1fa8eccf6a9b6de576b01e0 on origin/main.
+The separate local site checkout has existing changes and stays untouched.
+Keep earlier release notes byte-for-byte and leave Chrome at its published
+version until Daniel submits the new package and confirms publication.
+
+Draft the release note first. Check the new artifact links, use the official
+version helper only after they are live, then check versions, checkout,
+crawl dates, validators and WebKit at desktop and narrow widths. Verify the
+exact Pages deployment and public downloads before closing out.
+
 ## 2026-12-20 EST — 5.16.123 website published and verified
 
 Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.
