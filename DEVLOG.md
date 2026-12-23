@@ -1,3 +1,42 @@
+## 2026-12-23 08:57 EST — Venice and Higgsfield notes verified locally
+
+The upcoming 5.152.14 entry leads with the effort of saving 20 takes and the
+payoff of finding take 17 with the prompt and model. It explains Library vs.
+Studio, checking before saving, skipping saved entries, plus the All Assets
+scan fix for Higgsfield. Desktop 5.16.124 explains separate entries and edits
+and links back to the extension preview. Customer wording reread. Both the
+availability line and the desktop link distinguish the upcoming extension
+from the shipping app. The public store page returned 5.152.13 directly.
+
+First WebKit copy and width checks passed, but a separate anchor-position
+check found the 73 px sticky navigation overlapped the target heading by
+10 px at 1280 and 24 px at 390/320. A 76 px scroll margin within the
+existing release page stylesheet leaves both titles visible at all widths.
+Verified exact article copy and controls, extension and desktop fragment
+links, unchanged prior entries, no overflow or page errors, phone and desktop
+appearance, version helper with checkout tests and HTTP 200 for both downloads,
+27-page crawl freshness, HTML validator and diff checks. See notes-draft.log
+and notes-check.cjs in the paired 5.16.124 evidence. Verify the matching
+production deployment, final wording, anchors and links after merge.
+
+## 2026-12-23 08:54 EST — Put Venice bulk scan and Higgsfield in the release notes
+
+Daniel requested a more engaging, approachable explanation of the new Chrome
+extension, Venice bulk scan and compatibility with the latest Higgsfield changes.
+Starting from verified main 581b59e1fe0066e2271505ecb4ff6bbcdff52638 in the same
+isolated site clone. Production run 51348587797 passed for that documentation
+merge. The first run lookup was too early and the next found the deployment.
+
+Read brand/BRAND-VOICE.md, the current notes and the actual 5.152.14 popup
+and Venice worker. The public store page still displays 5.152.13. Daniel has
+uploaded 5.152.14, so identify it as upcoming with no release date claim.
+Give the preview its own anchor and explain what the desktop release does
+for separate generations and manual edits. Cover both scan locations and
+the All Assets symptom. Keep prior releases, downloads and layout intact.
+The release page already carries today's date in the sitemap and middleware.
+Verify version, customer wording, existing anchors, responsive layout and
+live deployment. Limit changes to release-notes.html and this log.
+
 ## 2026-12-23 08:50 EST — Desktop 5.16.124 website published and verified
 
 Release PR #133 merged as cbf257e9ca9e3cf3e9f932149d5884472a9bc1c5.
