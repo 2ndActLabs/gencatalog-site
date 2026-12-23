@@ -1,3 +1,34 @@
+## 2026-12-23 09:01 EST — Published Chrome listing reflected in site draft
+
+Replaced the upcoming marker with December 23, 2026, linked GenCatalog
+extension to the official listing, and updated the two remaining availability
+sentences. Rechecked wording, the actual link and phone layout. WebKit at
+1280/390/320 passed exact text, visible fragment targets, link, controls and
+overflow checks. Previous release entries remain byte-identical. Version and
+checkout checks, both 200 installer links, 27-page crawl freshness, HTML
+validator and git diff --check passed. The public extension tag now points
+to the exact accepted archive commit, with zero differences in 67 files.
+Pair post-merge checks with published-notes-live.log and RELEASE.md in
+/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-23/desktop-5.16.124/.
+These notes do not change support guides, installation or extension code.
+
+## 2026-12-23 09:00 EST — Chrome 5.152.14 now public, update the release note
+
+Release notes PR #135 merged as 61587a6183910ed4b998c61254252dda2e00f889.
+The exact production deployment and cache purge succeeded in run 51349883848.
+The first WebKit response still showed the previous desktop-first page.
+After the canonical and fresh URLs both showed the revised page, a fresh
+WebKit run passed at 1280, 390 and 320. Both links clear the navigation,
+the copy matched and the homepage, installers, sitemap and feeds still agree.
+
+During verification, the Chrome Web Store changed from 5.152.13 to 5.152.14.
+At 13:59:37 UTC, the default, English and US English public listings all
+returned 5.152.14 dated December 23, 2026. Daniel uploaded the ZIP himself.
+See store-publication-check.log and notes-live.log in the paired release
+evidence. Replace the preview status with the published date, link to the
+store directly, and use current language in the desktop and Higgsfield
+instructions. Retain the verified navigation offset and previous history.
+
 ## 2026-12-23 08:57 EST — Venice and Higgsfield notes verified locally
 
 The upcoming 5.152.14 entry leads with the effort of saving 20 takes and the
