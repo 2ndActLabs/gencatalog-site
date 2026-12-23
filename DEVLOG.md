@@ -1,3 +1,126 @@
+## 2026-12-22 21:50 EST | Commercial readiness and GC-DOC-001
+
+Daniel requested factual desktop documentation and contributor guidance, a
+separate repair of PR #83, and read-only checks for GC-EXP-001 and GC-SRC-002.
+Use current site main 98a1aa2 in an isolated, full-history clone. Preserve the
+unrelated changes and local commit in the original site checkout. No production
+publication, commercial or app changes, settings changes, mobile experiment or
+ComfyUI edits. Verify the distributed build, compare source and rendered pages,
+check schema, date pairs, version, both installers, privacy and checkout.
+
+- Desktop 5.16.123 release source 03c5c00 differs from current app main. The
+  signed installation and archived Mac update match, including the app archive
+  digest and minimum system version 12.0. Checked the public Mac update feed,
+  eight local manifest entries and the installed signature. Recompiled the
+  release in isolation. Six licensing, trial, subscription, acquisition and
+  extension suites passed. The seven-day cutoff with no saved items needs a
+  separate explanation from the saved-library case.
+- The unmodified site passes crawl, middleware, checkout, click and full
+  subscription checks. PR #83 still conflicts in analytics.js and DEVLOG.md.
+  Its old checkout and mobile assumptions predate Stripe and the App Store.
+  Keep that work on its existing branch for review.
+- First check the paired crawl dates against the actual content commit, then
+  inspect the rendered result. Use the Pages-specific skip for review pushes
+  so GitHub can run its checks without publishing new previews.
+
+### 22:12 EST | GC-DOC-001 verified against desktop 5.16.123
+
+- Matched the signed Mac app, mounted installer, release ZIP and public update
+  metadata. The bundle declares 12.0. Both architectures of the executable,
+  Electron 43.1.1 and helpers require 12.0. Native image libraries have lower
+  floors. Inspected 34 slices in 19 files. Reading through a temporary link
+  avoided otool treating parentheses in helper names as archive members.
+  This establishes Monterey as the minimum. No Monterey device was exercised.
+- The trial ends at seven full days or 250 saved items, whichever comes first.
+  An expired trial with saved work keeps library management. Without a prior
+  save or paid right, activation is required. Cancellation stops renewal.
+  A verified paid customer keeps existing-library access after the term
+  without a trial restart. Valid perpetual purchases retain full access.
+- Ran the acquisition foundation suite in addition to the six checks above
+  and all 213 entitlement service tests. A disposable local catalog passed
+  six boundary scenarios including the last millisecond, the final save,
+  blocked item 251, both limits together and the zero-save activation gate.
+  Verified search, favorites, eight blocked acquisition routes and a watched
+  folder with synthetic media. Corrected a fixture that checked the wrong
+  favorites field and flushed pending saves before teardown.
+- Aligned FAQ and guide answers, homepage pricing, support, download copy,
+  short trial notices, the current Mac requirement in the refund page and
+  both machine-readable references. Preserved prices, checkout, license terms,
+  refund rights, history and routes. The Terms already explain paid access
+  and do not specify an obsolete OS minimum. Kept that file unchanged.
+- Updated sitemap and HTTP dates for 13 indexable pages. The download page
+  stays noindex. Added visible and structured copy checks to the subscription
+  validator. A temporary audit first mistook adjacent homepage trial limits
+  for a missing limit. After checking their surrounding text, all 30 HTML
+  files, 54 schema blocks, unchanged links and prices passed. Checked FAQ
+  keyboard operation and rendered answers at 390 and 1440 pixels.
+- GC-SRC-002 remains with the commercial team. Their page also has a shorter
+  trial label at line 190. Leave that decision with them. PR #83 is separately
+  updated at 7e80eb6, open and passing. A trial edit to the Terms description
+  would also have conflicted with its adjacent privacy date. The final changes
+  combine without that conflict. No publication.
+- Crawl, middleware, commercial, checkout, click, XML and version checks
+  passed. The release notes are present and both 5.16.123 installers return
+  HTTP 200. Six deliberate regressions in temporary copies failed validation
+  as expected, including the former FAQ answers and missing save limit.
+
+### 22:15 EST | Review handoff, GC-EXP-001 and GC-SRC-002
+
+- No README existed. Added a short GitHub entry point in `.github/README.md`
+  and one checklist in `AGENTS.md`. It explains source ownership, content
+  and schema review, checkout and analytics limits, manual release work,
+  both freshness dates and what CI and Pages actually do. Replaced the old
+  deployment-date rule with the checker’s UTC dirty-file and Git committer
+  date behavior. Release notes and Last-Modified still need human review.
+- The default branch has two workflows. The PR workflow reads contents
+  and tests checkout, including draft updates. The old standalone privacy
+  workflow is absent from main and the revised #83. The main push or
+  manual workflow verifies and purges after Pages. A draft is no preview
+  safeguard. Keep contributors read-only pending separate approval. Prefer
+  a fork with a trusted scope check and human review. No settings changed.
+- GC-EXP-001 stays on hold. Replayed live HTML with the original scripts in
+  WebKit and Chromium while intercepting installer and analytics traffic.
+  iPhone and both iPad modes reach the App Store from /get and can choose
+  /mobile. There is no automatic redirect loop. From /mobile, support,
+  setup and /get lead back to the same mobile choices. Mac and Windows
+  start one matching 5.16.123 installer and offer the other. Manual mode
+  suppresses the automatic request. Android asks for a computer. Consider
+  a copyable desktop address beside the desktop requirement. No route edits.
+- GC-SRC-002 at 98a1aa2 has the five reported locations in the page source
+  at 41, 85, 135, 157 and 189. No proposed diff was supplied to apply.
+  Review FAQ text alongside the visible claims, preserve the annual Offer,
+  breadcrumbs, support target and download attributes, then test the
+  inline device behavior. On the actual change, pair sitemap.xml lines
+  46–47 with functions/_middleware.js line 9. Neither this route’s dates
+  nor the page were edited. No copy was recreated.
+- Content commit f5e69b1 passes committed freshness. Local merge simulations
+  with #83 at 7e80eb6 produced the same tree in both orders. The combined
+  crawl, middleware, 32-file commercial, JSON-LD, checkout, privacy, XML,
+  release and intercepted browser checks passed. Both installers returned
+  200. Reviewed the final diff for unrelated files. Submit the documentation
+  with GC-DOC-001 as a draft, skip the Pages preview and verify GitHub CI
+  and the existing production revision. Publication remains separate.
+
+### 22:20 EST | Independent verification and review status
+
+- PR #132 opened as a draft. GitHub passed the checkout and click steps for
+  16359e0 in run 51236036738. PR #83 remains open at 7e80eb6. Its expanded
+  run 51234400082 also passed the full commercial and privacy checks. Both
+  were mergeable against 98a1aa2 without auto-merge. No PR was merged or
+  closed. Pages skipped both review pushes before build or deployment and
+  reported production still at 98a1aa2.
+- Independently rechecked both branch tips and their combined site. The
+  combined product files match the tested tree byte for byte. The GitHub
+  contributor guide and the log are the only later changes. Extended the
+  disposable desktop checks after time expiry, save cap and both together.
+  Search, favorites, notes, tags, ratings and collection membership all worked
+  without increasing usage. Compare, export and backup were reviewed in
+  source, without a native end-to-end session. No commercial changes.
+- The next decision is maintainer review and separate authorization to
+  publish. Verify the final commit dates and current production base again
+  before merging. Keep GC-EXP-001 held and GC-SRC-002 with its assigned
+  contributors. The current handoff grants no new repository access.
+
 ## 2026-12-20 EST — 5.16.123 website published and verified
 
 Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.
