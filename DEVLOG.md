@@ -1,3 +1,69 @@
+## 2026-12-22 21:50 EST | Commercial readiness and GC-DOC-001
+
+Daniel requested factual desktop documentation and contributor guidance, a
+separate repair of PR #83, and read-only checks for GC-EXP-001 and GC-SRC-002.
+Use current site main 98a1aa2 in an isolated, full-history clone. Preserve the
+unrelated changes and local commit in the original site checkout. No production
+publication, commercial or app changes, settings changes, mobile experiment or
+ComfyUI edits. Verify the distributed build, compare source and rendered pages,
+check schema, date pairs, version, both installers, privacy and checkout.
+
+- Desktop 5.16.123 release source 03c5c00 differs from current app main. The
+  signed installation and archived Mac update match, including the app archive
+  digest and minimum system version 12.0. Checked the public Mac update feed,
+  eight local manifest entries and the installed signature. Recompiled the
+  release in isolation. Six licensing, trial, subscription, acquisition and
+  extension suites passed. The seven-day cutoff with no saved items needs a
+  separate explanation from the saved-library case.
+- The unmodified site passes crawl, middleware, checkout, click and full
+  subscription checks. PR #83 still conflicts in analytics.js and DEVLOG.md.
+  Its old checkout and mobile assumptions predate Stripe and the App Store.
+  Keep that work on its existing branch for review.
+- First check the paired crawl dates against the actual content commit, then
+  inspect the rendered result. Use the Pages-specific skip for review pushes
+  so GitHub can run its checks without publishing new previews.
+
+### 22:12 EST | GC-DOC-001 verified against desktop 5.16.123
+
+- Matched the signed Mac app, mounted installer, release ZIP and public update
+  metadata. The bundle declares 12.0. Both architectures of the executable,
+  Electron 43.1.1 and helpers require 12.0. Native image libraries have lower
+  floors. Inspected 34 slices in 19 files. Reading through a temporary link
+  avoided otool treating parentheses in helper names as archive members.
+  This establishes Monterey as the minimum. No Monterey device was exercised.
+- The trial ends at seven full days or 250 saved items, whichever comes first.
+  An expired trial with saved work keeps library management. Without a prior
+  save or paid right, activation is required. Cancellation stops renewal.
+  A verified paid customer keeps existing-library access after the term
+  without a trial restart. Valid perpetual purchases retain full access.
+- Ran the acquisition foundation suite in addition to the six checks above
+  and all 213 entitlement service tests. A disposable local catalog passed
+  six boundary scenarios including the last millisecond, the final save,
+  blocked item 251, both limits together and the zero-save activation gate.
+  Verified search, favorites, eight blocked acquisition routes and a watched
+  folder with synthetic media. Corrected a fixture that checked the wrong
+  favorites field and flushed pending saves before teardown.
+- Aligned FAQ and guide answers, homepage pricing, support, download copy,
+  short trial notices, the current Mac requirement in the refund page and
+  both machine-readable references. Preserved prices, checkout, license terms,
+  refund rights, history and routes. The Terms already explain paid access
+  and do not specify an obsolete OS minimum. Kept that file unchanged.
+- Updated sitemap and HTTP dates for 13 indexable pages. The download page
+  stays noindex. Added visible and structured copy checks to the subscription
+  validator. A temporary audit first mistook adjacent homepage trial limits
+  for a missing limit. After checking their surrounding text, all 30 HTML
+  files, 54 schema blocks, unchanged links and prices passed. Checked FAQ
+  keyboard operation and rendered answers at 390 and 1440 pixels.
+- GC-SRC-002 remains with the commercial team. Their page also has a shorter
+  trial label at line 190. Leave that decision with them. PR #83 is separately
+  updated at 7e80eb6, open and passing. A trial edit to the Terms description
+  would also have conflicted with its adjacent privacy date. The final changes
+  combine without that conflict. No publication.
+- Crawl, middleware, commercial, checkout, click, XML and version checks
+  passed. The release notes are present and both 5.16.123 installers return
+  HTTP 200. Six deliberate regressions in temporary copies failed validation
+  as expected, including the former FAQ answers and missing save limit.
+
 ## 2026-12-20 EST — 5.16.123 website published and verified
 
 Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.

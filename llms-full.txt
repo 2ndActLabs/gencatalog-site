@@ -7,7 +7,7 @@ Supported-source references reviewed: 2026-10-16
 
 GenCatalog is a local-first library for organizing AI-generated images and videos. It includes a Mac and Windows desktop application, a Chrome capture extension, and an iPhone and iPad companion available on the App Store. It keeps the media, prompt, source, model or workflow context, notes, tags, ratings, collections, and other available generation metadata together in a searchable visual library.
 
-The desktop application supports macOS 12 or later and Windows 10/11. The creative library is stored on the customer's computer or chosen external storage. GenCatalog does not upload that library to GenCatalog cloud storage and does not require a GenCatalog account for the library.
+The desktop application supports macOS 12 (Monterey) or later on Intel or Apple silicon and Windows 10/11 (x64). The creative library is stored on the customer's computer or chosen external storage. GenCatalog does not upload that library to GenCatalog cloud storage and does not require a GenCatalog account for the library.
 
 Canonical overview: https://gencatalog.app/
 
@@ -15,11 +15,11 @@ Canonical overview: https://gencatalog.app/
 
 GenCatalog costs $99 per year, billed annually, plus applicable taxes.
 
-The free trial lasts 7 days or 250 saved generations, whichever comes first. No credit card is required for the trial. After the trial, customers can keep browsing and organizing saved work for free. Adding new work requires activation.
+The free trial lasts 7 days or 250 saved generations, whichever comes first. No credit card is required for the trial. After the trial, customers can still browse, search, organize and export saved work for free. New captures, scans for new items, imports and additions from watched folders pause until a subscription is activated. If a customer has never saved anything, GenCatalog asks for activation after 7 days.
 
-While a paid subscription is active, the customer can continue adding new work through supported capture, import, and scan workflows. After the first successful payment, everything already in the catalog remains fully accessible if the customer later cancels or lets the subscription lapse.
+While a paid subscription is active, the customer can continue adding new work through supported capture, import, and scan workflows. Canceling stops renewal. Customers can add new work until their paid term ends. After the first successful payment, customers keep access to their existing library and app updates even if the subscription lapses.
 
-Customers who purchased GenCatalog before the subscription transition keep the perpetual access and update rights included with their original purchase. They are not required to subscribe.
+Customers who bought a perpetual license before the subscription transition keep the access and update rights included with that purchase. They are not required to subscribe.
 
 Canonical pricing and access details:
 - https://gencatalog.app/#pricing

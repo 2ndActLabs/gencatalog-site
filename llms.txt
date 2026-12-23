@@ -6,10 +6,10 @@
 
 - Price: $99 per year, billed annually, plus applicable taxes.
 - Subscribe: [Start the annual subscription](https://buy.stripe.com/eVq8wI5gl8GY1Ygc1H5sA00).
-- Free trial: 7 days or 250 saved generations, whichever comes first; no credit card is required. After the trial, customers can keep browsing and organizing saved work for free. Adding new work requires activation.
-- Existing-library access: after the first successful payment, everything already in the catalog remains fully accessible if the customer later cancels or lets the subscription lapse.
+- Free trial: 7 days or 250 saved generations, whichever comes first. No credit card is required. After the trial, customers can still browse, search, organize and export saved work for free. New captures, scans for new items, imports and additions from watched folders pause until a subscription is activated. If a customer has never saved anything, GenCatalog asks for activation after 7 days.
+- Existing-library access: Canceling stops renewal. Customers can add new work until their paid term ends. After the first successful payment, customers keep access to their existing library and app updates even if the subscription lapses.
 - Grandfathered customers: customers who purchased a perpetual license before the subscription transition keep the perpetual access and update rights included with that purchase and do not need to subscribe.
-- Desktop platforms: macOS 12 or later and Windows 10/11.
+- Desktop platforms: macOS 12 (Monterey) or later on Intel or Apple silicon and Windows 10/11 (x64).
 - Mobile companion: iPhone and iPad (iOS/iPadOS), available free on the App Store, with an adaptive layout designed for iPhone Duo. Requires the desktop app and a library to connect.
 - Architecture: local-first, with media and library data stored on the customer's computer or chosen external storage. There is no GenCatalog cloud library or account requirement.
 

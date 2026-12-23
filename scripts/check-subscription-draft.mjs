@@ -12,7 +12,7 @@ const stagingCheckoutId = '3ea693d3-5e94-46a2-a457-120f0e1c1e44';
 const copyrightNotice = '© 2026 Second Act Labs. All rights reserved.';
 
 const customerFiles = fs.readdirSync(root)
-  .filter((file) => file.endsWith('.html') || file === 'llms.txt')
+  .filter((file) => file.endsWith('.html') || file === 'llms.txt' || file === 'llms-full.txt')
   .sort();
 
 const offerFiles = [
@@ -57,7 +57,7 @@ function walk(value, visit) {
 function checkCheckoutLinks() {
   const sandboxStripe = /\b(?:buy\.stripe\.com\/test_|checkout\.stripe\.com\/(?:c\/pay|pay)\/cs_test_)/i;
   const publicScripts = fs.readdirSync(root).filter(file => file.endsWith('.js'));
-  for (const file of [...customerFiles, 'llms-full.txt', '_redirects', ...publicScripts]) {
+  for (const file of [...customerFiles, '_redirects', ...publicScripts]) {
     const source = read(file);
     assert.ok(!source.includes('lemonsqueezy.com/checkout/'), file + ' contains a retired checkout');
     assert.ok(!sandboxStripe.test(source), `${file} contains a Stripe sandbox checkout`);
@@ -117,6 +117,8 @@ const nonHomeCustomerCopy = customerFiles
   .map((file) => `${file}\n${read(file)}`)
   .join('\n');
 const staleClaims = [
+  /macOS\s+(?:10\.15|11)\b|\bCatalina\b/i,
+  /GenCatalog pauses until you subscribe|subscribe to reopen GenCatalog/i,
   /\$79\b/i,
   /79\.00/,
   new RegExp(legacyCheckoutId, 'i'),
@@ -170,11 +172,42 @@ assert.ok(home.includes('Your library is always yours.'));
 assert.ok(home.includes('Everything you’ve already captured stays on your computer and remains fully usable forever.'));
 assert.ok(home.includes('GenCatalog continues to receive updates whether or not you renew.'));
 assert.ok(home.includes('Ongoing app updates, platform compatibility, and new features'));
-assert.ok(home.includes('Cancel anytime. Your library stays yours. GenCatalog keeps updating. Only new asset acquisition stops.'));
+assert.ok(home.includes('Cancel anytime. Keep adding work until your paid term ends. Your saved work and app updates stay available.'));
 assert.ok(home.includes('One individual • Up to 3 personally controlled devices'));
 assert.ok(!home.includes('first successful payment'));
 assert.ok(!home.includes('current paid period'));
 assert.ok(!home.includes('subscription lapse'));
+// Check the answers customers read separately from those search engines see.
+const macRequirement = /macOS 12 (?:\(Monterey\) )?or later/;
+const trialLimit = /7 days or 250 (?:saves|saved generations), whichever comes first/i;
+function faqAnswer(file, question) {
+  const data = jsonLdBlocks(file).find(block => block['@type'] === 'FAQPage');
+  const answer = data?.mainEntity.find(item => item.name === question)?.acceptedAnswer?.text;
+  assert.ok(answer, file + ' needs an answer for ' + question);
+  return answer;
+}
+function visibleCopy(html) {
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '');
+}
+const guide = 'blog-organize-grok-imagine.html';
+const references = [read('llms.txt'), read('llms-full.txt')];
+for (const text of [
+  faqAnswer('faq.html', 'What operating systems are supported?'),
+  faqAnswer('index.html', 'Does GenCatalog work on both Mac and Windows?'),
+  faqAnswer(guide, 'Does GenCatalog work on Windows?'),
+  ...[faq, support, refund, read(guide)].map(visibleCopy), ...references
+]) assert.match(text, macRequirement);
+for (const text of [
+  faqAnswer('faq.html', 'How does the free trial work?'),
+  visibleCopy(faq), visibleCopy(support), ...references
+]) {
+  assert.match(text, trialLimit);
+  assert.match(text, /saved work for free/i);
+  assert.match(text, /additions from watched folders pause until/i);
+  assert.match(text, /without saving anything|never saved anything/i);
+}
+assert.match(visibleCopy(home), trialLimit);
+assert.match(visibleCopy(getPage), trialLimit);
 assert.ok(faq.includes('After your first successful payment'));
 assert.ok(faq.includes('one individual and can be used on up to three devices they personally control'));
 assert.ok(faq.includes('Merchant of Record'));
