@@ -1,3 +1,23 @@
+## 2026-12-23 08:50 EST — Desktop 5.16.124 website published and verified
+
+Release PR #133 merged as cbf257e9ca9e3cf3e9f932149d5884472a9bc1c5.
+The checkout and Cloudflare Pages checks passed. A pre-merge fetch with an
+abbreviated refspec had removed the local origin/main pointer in this
+single-branch temporary clone. An explicit full heads/main fetch restored it.
+The exact remote base, PR tip, tree and both merge parents were verified.
+Production Pages and cache purge succeeded for that merge in Actions run
+51348044935. The corresponding local and remote release branch was retired
+after proving its exact merged tip. Unrelated work and branches are intact.
+
+WebKit on the public site at 1280 and 390 confirmed the Venice desktop note
+and the expected download order for Mac and Windows. The homepage version,
+structured data and footer agree with both installers, and both links returned
+HTTP 200. The live sitemap matches the source. The four public feeds and both
+updater clients have already passed. See site-published.log and site-deploy.json
+in the paired desktop release evidence. This follow-up changes only DEVLOG.
+Check its matching deployment and final production version before removing the
+temporary checkout. The shared site checkout was left unchanged.
+
 ## 2026-12-23 08:47 EST — Desktop 5.16.124 site release verified locally
 
 All 12 versioned public files and maps matched the signed release folder.
