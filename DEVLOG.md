@@ -303,6 +303,21 @@ supersede the four-field Lemon checkout proposal and the old iOS homepage link.
   Next, commit the disclosure and its two dates as a non-merge change and
   recheck history normally. Review only. Do not merge or publish.
 
+**22:05 EST, disclosure and review checks.** Integration commit be798b5
+contains both histories and current main. Updated the website analytics section
+of `privacy.html` and only its `sitemap.xml` and `functions/_middleware.js`
+dates. The disclosure distinguishes clicks from installs or purchases and drops
+the obsolete first-visit storage claim. Existing GA initializers on other pages,
+the separate hosting beacon and server-side classification remain outside this
+change. A category is untrusted input and cannot establish original discovery.
+No attribution to an individual or a completed transaction is intended.
+
+The normal history-aware crawl check passed after the merge. Additional
+isolated WebKit and Chromium tests intercepted all traffic and verified both
+installer links, the recipe handoff, no installer referrer, removal of only
+the old local key, fixed click fields and unchanged Stripe destination. Use
+the PR for final review and keep production publication separate.
+
 ## 2026-10-18 — Download and checkout privacy correction
 
 Daniel approved this fix together with annual accounting and weekly cohort
