@@ -3,40 +3,56 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const source = readFileSync(new URL('../analytics.js', import.meta.url), 'utf8');
-const location = new URL('https://gencatalog.app/?source=private_source&utm_campaign=private_campaign');
-const stripe = 'https://buy.stripe.com/test_fixture?prefilled_email=fixture%40example.com&client_reference_id=private_reference#private_fragment';
+const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const annual = home.match(/href="(https:\/\/buy\.stripe\.com\/[^"]+)"/)[1];
+const extension = 'https://chromewebstore.google.com/detail/dcmghhapbfbldjoilamnnalkagejndfb';
+const query = '?prefilled_email=fixture%40example.com&client_reference_id=private_reference#private_fragment';
+assert.doesNotMatch(source, /getItem|setItem|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest|document\.cookie/);
 
-function click(href) {
+function click(href, { page = '/', blocked = false, analytics = true } = {}) {
   const link = { tagName: 'A', href, textContent: 'private_label' };
-  const events = [];
-  const listeners = {};
+  const events = [], removed = [], listeners = {};
   const document = {
-    referrer: '',
-    readyState: 'complete',
-    addEventListener(name, fn) { listeners[name] = fn; },
-    querySelectorAll() { return href.includes('lemonsqueezy.com/checkout') ? [link] : []; }
+    referrer: 'https://private.example/ref?email=private',
+    addEventListener(name, fn) { listeners[name] = fn; }
   };
-  const window = { location, gtag: (...args) => events.push(args) };
+  const window = {
+    location: new URL('https://gencatalog.app' + page + '?source=private_source&utm_campaign=private_campaign#private'),
+    get localStorage() {
+      if (blocked) throw new Error('Storage disabled');
+      return { removeItem: key => removed.push(key) };
+    },
+    gtag: analytics ? (...args) => events.push(args) : undefined
+  };
   runInNewContext(source, { document, window, URL, URLSearchParams });
   listeners.click({ target: { parentElement: link } });
-  return { href: link.href, events };
+  assert.equal(link.href, href, 'links must never be decorated or rewritten');
+  assert.deepEqual(removed, blocked ? [] : ['gc_attribution_v1']);
+  return JSON.parse(JSON.stringify(events));
 }
 
-for (const url of [stripe, stripe + '/get', 'https://buy.stripe.com/fixture']) {
-  const result = click(url);
-  assert.equal(result.href, url);
-  assert.deepEqual(JSON.parse(JSON.stringify(result.events)), [
-    ['event', 'checkout_click', {
-      event_category: 'conversion', event_label: 'GenCatalog annual checkout',
-      page_location: 'https://gencatalog.app/', page_referrer: '', transport_type: 'beacon'
-    }]
-  ]);
+for (const [name, label, href] of [
+  ['checkout_click', 'GenCatalog annual checkout', annual],
+  ['checkout_click', 'GenCatalog annual checkout', annual + query + '/get'],
+  ['checkout_click', 'GenCatalog annual checkout', 'https://buy.stripe.com/fixture'],
+  ['download_click', 'GenCatalog download', 'https://gencatalog.app/get' + query],
+  ['chrome_extension_click', 'GenCatalog Chrome extension', extension + query]
+]) {
+  for (const page of ['/', '/private_path']) {
+    assert.deepEqual(click(href, { page, blocked: page !== '/' }), [
+      ['event', name, {
+        event_category: 'conversion', event_label: label,
+        page_location: page === '/' ? 'https://gencatalog.app/' : '', page_referrer: '', transport_type: 'beacon'
+      }]
+    ]);
+  }
 }
-for (const url of ['https://docs.stripe.com/payments', 'https://buy.stripe.com.example.com/fixture', 'https://buy.stripe.com/', 'http://buy.stripe.com/fixture']) {
-  assert.equal(click(url).events.length, 0);
-}
-const lemon = click('https://secondactlabs.lemonsqueezy.com/checkout/buy/fixture');
-assert.equal(new URL(lemon.href).searchParams.get('checkout[custom][source]'), 'private_source');
-assert.equal(lemon.events[0][1], 'checkout_click');
-assert.equal(click('https://gencatalog.app/get').events[0][1], 'download_click');
-console.log('Checkout click tests passed');
+assert.deepEqual(click(annual, { analytics: false }), []);
+for (const href of [
+  'https://docs.stripe.com/payments', 'https://buy.stripe.com.example.com/fixture',
+  'https://buy.stripe.com/', 'http://buy.stripe.com/fixture', 'https://buy.stripe.com:8443/other',
+  'https://user:pass@buy.stripe.com/fixture', 'https://secondactlabs.lemonsqueezy.com/checkout/buy/fixture',
+  'https://example.org/get', 'https://example.org/?next=https://gencatalog.app/get',
+  'https://gencatalog.app/get-started', 'https://chromewebstore.google.com/detail/unrelated'
+]) assert.deepEqual(click(href), []);
+console.log('Checkout and conversion clicks passed without link changes or private fields');

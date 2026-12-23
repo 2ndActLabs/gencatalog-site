@@ -260,6 +260,113 @@ This isolated linked worktree preserves the primary checkout's unrelated edits.
 Next: merge, verify the matching Pages deployment and canonical homepage/get/
 release-notes, and close this release worktree. Codex owns deployment verification.
 
+## 2026-12-22 22:00 EST | PR #83 privacy follow-up
+
+The original branch (4055209) was two commits ahead and 87 behind site main
+98a1aa2. Preserve the original October record below alongside the complete
+subsequent site history. Daniel requested an updated PR, with no new tracking,
+production rollout, live configuration, checkout, pricing or routing changes.
+
+Both Git and GitHub report conflicts. The two files are this log and analytics.js.
+The automatic get.html merge retains the newer App Store path and current
+installer versions. Check the actual post-merge contract, including the public
+extension's hyphenated onboarding source, both iPad user agents, manual mode,
+current Stripe click and missing or blocked analytics scripts. Do not revive
+the retired Lemon purchase builder, send test events or open checkout.
+
+**22:03 EST, implementation and verification.** Combining the October code
+with the newer pages lost Stripe events, failed the retired-checkout check and
+broke the old mobile test fixture. The released extension's onboarding source
+also became unknown. The December Stripe cutover (#115) and App Store handoff
+supersede the four-field Lemon checkout proposal and the old iOS homepage link.
+
+- Kept the current iOS, Android, Windows, Mac, manual mode, version and timer
+  code in `get.html`. Inline fixed labels remove the dependency on a blocking
+  analytics script and handle the extension spelling. Search/referral buckets
+  use the immediate referrer. Unknown or repeated input cannot set new labels.
+  No GA loader or redirect event here. In `r.html`, the download link carries
+  no campaign fields and requests an origin-only referrer.
+- `analytics.js` and the handoff only remove the old storage key. Keep the
+  three existing click types with fixed labels on other pages and leave Stripe
+  URLs unchanged. `scripts/test-checkout-click.mjs` no longer expects private
+  source data on a retired checkout. `scripts/check-subscription-draft.mjs`
+  no longer requires that retired implementation. Reuse the current read-only
+  checkout PR job for the full check and `scripts/test-download-privacy.mjs`,
+  avoiding an extra workflow or deployment trigger.
+- Syntax, VM privacy and click tests, all 54 JSON-LD blocks, checkout, XML,
+  middleware, version 5.16.123 and installer HEADs passed. During integration
+  the crawl script treated 18 upstream files as dirty relative to October.
+  Rechecking this tree against the current main index passed 27/27 without
+  retimestamping any upstream page. WebKit and Chromium replay passed on six
+  emulated configurations with installer requests intercepted. No checkout,
+  telemetry, billing data, external downloads service or hosting changes.
+  Next, commit the disclosure and its two dates as a non-merge change and
+  recheck history normally. Review only. Do not merge or publish.
+
+**22:05 EST, disclosure and review checks.** Integration commit be798b5
+contains both histories and current main. Updated the website analytics section
+of `privacy.html` and only its `sitemap.xml` and `functions/_middleware.js`
+dates. The disclosure distinguishes clicks from installs or purchases and drops
+the obsolete first-visit storage claim. Existing GA initializers on other pages,
+the separate hosting beacon and server-side classification remain outside this
+change. A category is untrusted input and cannot establish original discovery.
+No attribution to an individual or a completed transaction is intended.
+
+The normal history-aware crawl check passed after the merge. Additional
+isolated WebKit and Chromium tests intercepted all traffic and verified both
+installer links, the recipe handoff, no installer referrer, removal of only
+the old local key, fixed click fields and unchanged Stripe destination. Use
+the PR for final review and keep production publication separate.
+
+## 2026-10-18 — Download and checkout privacy correction
+
+Daniel approved this fix together with annual accounting and weekly cohort
+reporting. Preserved the existing download presentation, Mac/Windows selection,
+manual download mode and mobile handoff.
+
+- `get.html`: remove Google Analytics initialization and URL-bearing download
+  events; set no-referrer; forward only the fixed download labels.
+- `analytics.js`: replace persistent first/last-page and arbitrary campaign
+  tracking with allowlisted link labels; purge the old local attribution key
+  without reading it; strip identifying, URL and free-form checkout fields;
+  apply the same four-field purchase-entry contract as the desktop.
+- `scripts/test-download-privacy.mjs`: execute the real helper and inline
+  handoff code against hostile queries and referrers; verify Windows, Mac,
+  mobile and manual behavior, no storage writes or analytics network calls,
+  checkout field reduction and prototype-name handling.
+- `.github/workflows/download-privacy.yml`: enforce these checks on PRs and
+  main without production mutations.
+- `DEVLOG.md`: this source, validation and delivery record.
+
+Checks pass: source privacy/runtime regression; crawl freshness (27 URLs and
+indexable files); HTML validator; version alignment and live Mac/Windows
+artifact URLs (HTTP 200); whitespace. Cross-project checkout verification
+passes all five entry points. Complete Git history was fetched so the crawl
+check could use real page dates rather than shallow-clone fallback dates.
+
+The dirty primary checkout and unrelated edits were preserved. A failed clean
+worktree checkout encountered existing object-pack read timeouts; this fresh
+clone starts at current origin/main. No public copy/version bump or customer
+content was changed. Other pages' separate Google Analytics initializers are
+outside this download-path correction and have not been removed. Prepared and
+tested for review; no production deployment has been performed.
+
+Follow-up dashboard diagnosis, October 18: the live aggregate endpoint contains
+12 requests under two arbitrary channel labels, mirrored in two arbitrary
+surface labels. These are untrusted request metadata, not new acquisition
+categories or 24 separate requests. The old helper accepted free-form inbound
+channel/surface parameters. The new website helper blocks that route, but the
+separate downloads service must also enforce server-side categories and group
+historical invalid labels as unknown; that service is not changed or deployed
+by this website PR. Channel labels do not authenticate human traffic or prove
+an install, unique person, purchase, or original discovery.
+
+Delivery: PR83, https://github.com/2ndActLabs/gencatalog-site/pull/83.
+Runtime commit bbd26b4 passes the privacy CI and Pages preview check. This is
+a review preview, not production publication. Companion PRs: GrokCatalog/246
+and gencatalog-ops/4. Next: Daniel reviews coordinated production rollout;
+separate download-service server validation remains a recommended follow-up.
+
 ## 2026-10-15 — Approved extension release notes
 
 Daniel confirmed extension 5.143 is live and approved publishing the reviewed

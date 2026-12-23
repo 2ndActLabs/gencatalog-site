@@ -209,8 +209,7 @@ for (const file of customerFiles.filter((name) => name.endsWith('.html'))) {
 }
 
 const analytics = read('analytics.js');
-assert.ok(analytics.includes("CHECKOUT_HOST = 'secondactlabs.lemonsqueezy.com'"));
-assert.ok(analytics.includes("'checkout[custom][' + key + ']'"));
-assert.ok(analytics.includes("return 'checkout_click'"));
+assert.doesNotMatch(analytics, /checkout\[custom\]|gc_utm_|link_url|\.setItem\(/);
+assert.doesNotMatch(getPage, /googletagmanager|google-analytics|\bgtag\(|\/analytics\.js/);
 
 console.log(`Subscription website draft checks passed: ${customerFiles.length} customer files, ${jsonLdCount} JSON-LD blocks, ${footerFiles.length} canonical footers, annual checkout ${annualCheckout}.`);
