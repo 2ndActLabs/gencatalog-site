@@ -101,6 +101,26 @@ check schema, date pairs, version, both installers, privacy and checkout.
   with GC-DOC-001 as a draft, skip the Pages preview and verify GitHub CI
   and the existing production revision. Publication remains separate.
 
+### 22:20 EST | Independent verification and review status
+
+- PR #132 opened as a draft. GitHub passed the checkout and click steps for
+  16359e0 in run 51236036738. PR #83 remains open at 7e80eb6. Its expanded
+  run 51234400082 also passed the full commercial and privacy checks. Both
+  were mergeable against 98a1aa2 without auto-merge. No PR was merged or
+  closed. Pages skipped both review pushes before build or deployment and
+  reported production still at 98a1aa2.
+- Independently rechecked both branch tips and their combined site. The
+  combined product files match the tested tree byte for byte. The GitHub
+  contributor guide and the log are the only later changes. Extended the
+  disposable desktop checks after time expiry, save cap and both together.
+  Search, favorites, notes, tags, ratings and collection membership all worked
+  without increasing usage. Compare, export and backup were reviewed in
+  source, without a native end-to-end session. No commercial changes.
+- The next decision is maintainer review and separate authorization to
+  publish. Verify the final commit dates and current production base again
+  before merging. Keep GC-EXP-001 held and GC-SRC-002 with its assigned
+  contributors. The current handoff grants no new repository access.
+
 ## 2026-12-20 EST — 5.16.123 website published and verified
 
 Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.
