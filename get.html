@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0d11">
-  <title>Download GenCatalog for Mac or Windows</title>
-  <meta name="description" content="Download GenCatalog for macOS or Windows and start organizing AI images and videos in a searchable local library.">
+  <title>Download GenCatalog for Mac, Windows, iPhone or iPad</title>
+  <meta name="description" content="Download GenCatalog for Mac or Windows, or get the free iPhone and iPad companion on the App Store.">
   <link rel="canonical" href="https://gencatalog.app/get">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -16,7 +16,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="get-20260710.css?v=20260710">
-  <script src="/analytics.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +34,7 @@
   <main id="main">
     <section class="handoff-hero" aria-labelledby="headline">
       <div class="handoff-copy">
-        <p class="handoff-kicker"><span aria-hidden="true"></span> GenCatalog 5.16.95 <b>Mac + Windows</b></p>
+        <p class="handoff-kicker"><span aria-hidden="true"></span> GenCatalog 5.16.123 <b>Mac + Windows</b></p>
         <h1 id="headline">Your download is starting.</h1>
         <p id="body" class="handoff-lede">We’re preparing the right GenCatalog installer for this computer.</p>
 
@@ -105,15 +104,16 @@
 
   <script>
     // Latest desktop release plus the current notarized Mac build.
-    var VERSION = '5.16.95';
-    var MAC_VERSION = '5.16.95';
+    var VERSION = '5.16.123';
+    var MAC_VERSION = '5.16.123';
 
     var BASE = 'https://downloads.gencatalog.app/';
     var macUrl = BASE + 'GenCatalog-' + MAC_VERSION + '-universal.dmg';
     var winUrl = BASE + 'GenCatalog-' + VERSION + '-Setup.exe';
 
     var ua = navigator.userAgent;
-    var isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isMobile = isIOS || /Android/i.test(ua);
     var isWin = !isMobile && (/Win/i.test(navigator.platform) || /Windows/i.test(ua));
 
     var primary = document.getElementById('primary');
@@ -124,13 +124,74 @@
     var detail = document.getElementById('download-detail');
     var downloadFrame = document.getElementById('download-frame');
     var pageParams = new URLSearchParams(location.search);
-    var attribution = window.GenCatalogAttribution.downloadAttribution(location.search, document.referrer);
+    // The handoff must work without analytics scripts, cookies or storage.
+    try { window.localStorage.removeItem('gc_attribution_v1'); } catch (_) {}
 
-    function withAttribution(url) {
-      return window.GenCatalogAttribution.decorateDownloadUrl(url, attribution);
+    function downloadSource() {
+      var values = pageParams.getAll('source');
+      if (values.length > 1) return 'unknown';
+      if (values.length === 1) {
+        // The released extension uses a hyphen. Keep the bounded reporting label.
+        if (values[0] === 'extension-onboarding') return 'extension_onboarding';
+        if (['extension_onboarding', 'extension_verify', 'extension_popup', 'website', 'direct', 'unknown'].includes(values[0])) {
+          return values[0];
+        }
+        return 'unknown';
+      }
+      if (!document.referrer) return 'direct';
+      var ref;
+      try { ref = new URL(document.referrer); } catch (_) { return 'unknown'; }
+      if (!['https:', 'http:'].includes(ref.protocol) || ref.username || ref.password || ref.port) return 'unknown';
+      var hosts = new Map([
+        ['gencatalog.app', 'website'],
+        ['google.com', 'google_organic'], ['bing.com', 'bing_organic'],
+        ['duckduckgo.com', 'duckduckgo_organic'], ['yahoo.com', 'yahoo_organic'],
+        ['ecosia.org', 'ecosia_organic'], ['search.brave.com', 'brave_organic'],
+        ['reddit.com', 'reddit_referral'], ['youtube.com', 'youtube_referral'],
+        ['perplexity.ai', 'perplexity_referral'], ['chatgpt.com', 'chatgpt_referral']
+      ]);
+      return hosts.get(ref.hostname.replace(/^www\./, '')) || 'other_referral';
     }
 
-    if (isMobile) {
+    function withAttribution(installer, source) {
+      var extension = source.startsWith('extension_');
+      var channel = extension ? 'chrome_extension'
+        : source.endsWith('_organic') ? 'organic_search'
+        : ['chatgpt_referral', 'perplexity_referral'].includes(source) ? 'ai_referral'
+        : source.endsWith('_referral') ? 'referral' : 'website';
+      var url = new URL(installer);
+      url.search = new URLSearchParams({
+        source: source, channel: channel, surface: extension ? 'extension_popup' : 'website'
+      }).toString();
+      return url.toString();
+    }
+
+    if (isIOS) {
+      document.documentElement.dataset.platform = 'mobile';
+      headline.textContent = 'Your library, on iPhone and iPad.';
+      body.textContent = 'Get the free GenCatalog companion from the App Store. Connect your Mac or Windows library, or explore the included sample library first.';
+      downloadStatus.textContent = 'Available on the App Store';
+      detail.textContent = 'Requires iOS or iPadOS 18 or later.';
+      primary.href = 'https://apps.apple.com/us/app/gencatalog/id6823370423';
+      primary.textContent = 'Download on the App Store';
+      secondary.href = '/mobile';
+      secondary.textContent = 'Explore the mobile app';
+      secondary.hidden = false;
+      document.querySelector('.handoff-kicker').textContent = 'GenCatalog for iPhone + iPad';
+      document.querySelector('.handoff-trust').textContent = 'Free mobile companion. Your own library requires GenCatalog for Mac or Windows.';
+      document.querySelector('.handoff-next .handoff-section-label').textContent = 'Connect your library';
+      document.getElementById('next-title').textContent = 'From your desktop to your hands.';
+      document.querySelector('.handoff-next > div > p:last-child').textContent = 'Keep GenCatalog running on your computer while you connect. New here? Try the sample library in the mobile app first.';
+      var steps = document.querySelectorAll('.handoff-steps li > div');
+      steps[0].querySelector('strong').textContent = 'Install the companion app.';
+      steps[0].querySelector('p').textContent = 'Download GenCatalog from the App Store on your iPhone or iPad.';
+      steps[1].querySelector('strong').textContent = 'Open GenCatalog on your computer.';
+      steps[1].querySelector('p').textContent = 'Use GenCatalog for Mac or Windows to capture and import your creations.';
+      steps[2].querySelector('strong').textContent = 'Connect your library.';
+      steps[2].querySelector('p').innerHTML = 'Follow the <a href="/support#mobile">mobile setup guide</a> to pair your devices and keep selected originals available offline.';
+      document.querySelector('.handoff-help > p').textContent = 'Need help connecting?';
+      document.querySelector('.handoff-help a').href = '/support#mobile';
+    } else if (isMobile) {
       document.documentElement.dataset.platform = 'mobile';
       headline.textContent = 'Continue on your Mac or PC.';
       body.textContent = 'GenCatalog is a desktop app. Open gencatalog.app/get on your computer when you are ready to install.';
@@ -140,8 +201,9 @@
       primary.textContent = 'Back to GenCatalog';
     } else {
       var platform = isWin ? 'Windows' : 'Mac';
-      var target = withAttribution(isWin ? winUrl : macUrl);
-      var other = withAttribution(isWin ? macUrl : winUrl);
+      var source = downloadSource();
+      var target = withAttribution(isWin ? winUrl : macUrl, source);
+      var other = withAttribution(isWin ? macUrl : winUrl, source);
       var otherLabel = isWin ? 'Download for Mac' : 'Download for Windows';
 
       document.documentElement.dataset.platform = isWin ? 'windows' : 'mac';

@@ -1,3 +1,308 @@
+## 2026-12-20 EST — 5.16.123 website published and verified
+
+Release PR #130 merged as 533914b137cea56bc187ba7383e5afbf3202e4e4.
+Its exact production deployment and cache purge passed in Actions run
+50662769711. Actual live WebKit at 1280/390 widths confirmed homepage hero,
+footer/structured version, /get Mac and Windows URLs, App polish note and no
+page errors. Version 5.16.123 agrees with all four public updater feeds and
+verified artifacts. Earlier release entries and remaining notes-page bytes
+are unchanged. No pricing/checkout/support/privacy behavior changed. Detailed
+public download/update proof is in the paired desktop release evidence folder.
+This is a documentation-only completion record over the already verified live
+payload; Git closeout remains. Preserve the original dirty/stale canonical
+checkout and unrelated branches. Retire only this task's clean temporary clone
+after proving the merged source is on origin/main.
+
+## 2026-12-20 EST — Desktop 5.16.123 site verified locally; publication next
+
+Final installers, ZIP, blockmaps and four feeds are public and verified at both
+download layouts. Official release verification passed all 16 URLs. Independent
+Mac/Windows updater downloads passed from isolated 5.16.122 caches and matched
+the final archives; no installed user app was changed. Only then ran the official
+update-version.sh 5.16.123 and --check. Checkout links/clicks, crawl freshness
+(27 URLs/pages), HTML validator and isolated WebKit at 1280/390 widths passed.
+The new note is only App polish / General improvements and refinements throughout
+the app. Earlier release entries are unchanged. Files: index.html, get.html,
+release-notes.html, sitemap.xml, functions/_middleware.js (freshness dates for
+the homepage/release notes), and DEVLOG.md. No pricing or payment changes.
+Next: merge tested release PR, verify exact Pages deployment/cache purge and
+live homepage/downloads/notes; preserve all pre-existing canonical edits.
+Evidence: /Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-19/desktop-5.16.123/.
+
+## 2026-12-20 EST — Desktop 5.16.123 release surfaces prepared; not published
+
+Daniel approved receiver-first deployment followed by desktop release. Prepared
+an isolated clone at origin/main b3910b0 after linked checkout repeatedly stalled
+on the old local object store. Interrupted only the task-created restore and
+removed only its partial checkout with no unique commits; existing dirty main,
+other worktrees and changes remain untouched. Its no-commit reserved branch may
+remain until final closeout. Added App polish release note only. Hold all version
+and download changes until verified installers are public, then use the official
+version script, update crawl freshness, run release/HTML/checkout checks and
+inspect desktop/mobile pages. No pricing, checkout, support or telemetry copy
+changes are authorized here. Preserve earlier notes byte for byte.
+
+## 2026-12-18 09:10 EST — Desktop 5.16.122 | corrected downloads and release note verified
+
+Verified the 5.16.122 files and feeds publicly before using scripts/update-version.sh. Its only changes are the two download targets and displayed version in get.html and the structured data, hero and footer in index.html. release-notes.html now points people who saw the import error in either 5.16.120 or 5.16.121 to the tested fix. The deployed 5.16.120 text and all earlier entries are unchanged. December 18 freshness metadata remains current.
+
+The version and link checks, both checkout checks, crawl dates, HTML validator and isolated desktop and phone WebKit tests passed. Use the reviewed commit on PR #129 and verify the exact production deployment, cache purge, notes, direct downloads and previous help link. [Release report and final deployment record](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.122.md).
+
+## 2026-12-18 08:57 EST — Desktop 5.16.122 | hold the previous unpublished site update
+
+The previous note and links in 07cb651 did not merge. The checkout tracks main alone, so the original identity check stopped before merging PR #129. The exact pushed site commit was subsequently fetched explicitly. Daniel reproduced the failure after updating to 5.16.121. The physical drive, unlike the original disk image, deferred file allocation until flush or close. Confirmed this with synthetic files away from the live catalog. Daniel approved 5.16.122 after testing on that drive, APFS and the packaged apps. Supersede the unpublished note in this same branch. Preserve every deployed entry including 5.16.120 and keep index.html and get.html pending until the versioned files are verified. The production site still links 5.16.120.
+
+## 2026-12-18 08:49 EST — Desktop 5.16.121 | downloads and release note ready
+
+Verified the public Mac and Windows downloads, blockmaps and updater feeds against the final builds at both public paths. The updater test fetched the two expected 5.16.121 payloads with matching hashes. The official update-version.sh 5.16.121 script changed only the three desktop version references each in index.html and get.html. The homepage, release notes and Last-Modified metadata already had the December 18 date. release-notes.html adds only the new entry and preserves the shorter 5.16.120 text and link.
+
+Version check, checkout and click tests, crawl freshness, HTML validation and WebKit passed. Desktop and mobile widths fit, the support link and search work and the Mac and Windows buttons and automatic requests target the verified installers. Check the exact Pages merge and cache purge, then verify production bytes, response dates and rendered pages. [Release evidence and final status](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.121.md).
+
+## 2026-12-18 08:40 EST — Desktop 5.16.121 | release note preview
+
+Checked the 5.16.121 note at 1280 and 390 pixels in isolated WebKit. It names the error, explains when to retry and makes clear that earlier extra copies stay on disk. No overflow or page errors. Confirmed the preceding 5.16.120 link opens the import instructions and that the help search still finds Keep originals. Compared the previous note and all earlier entries against 2420bb2 byte for byte. [Screenshots and results](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/desktop-5.16.121/site-draft.log) are stored with the release evidence. The production version is still 5.16.120. Hold site links until installer verification.
+
+## 2026-12-18 08:30 EST — Desktop 5.16.121 | exFAT import correction
+
+Daniel approved the desktop hotfix and accompanying website changes. Started from 2420bb2 with the revised 5.16.120 entry intact. Drafted just the 5.16.121 note in release-notes.html. Explain the exFAT error, how retries handle files already cataloged, and that earlier extras are left in place. Do not change the import help, pricing or other releases. Both indexable pages already have the December 18 date in sitemap.xml and functions/_middleware.js. Hold index.html and get.html for the official version script after both downloads are live. Run version, checkout, freshness, HTML and WebKit checks before publication and check the public site after deployment.
+
+## 2026-12-18 00:42 EST — Desktop 5.16.120 | simplify the release note
+
+The desktop release and website PR #127 were published and verified on December 18. Daniel found the new release note awkward and approved the shorter draft. The live entry matched c1f9b7f. The previous wording described the import controls before explaining the new option. Change only the 5.16.120 block in release-notes.html and this log. Lead with moving original files to the Trash or Recycle Bin from GenCatalog, preserve the confirmation and matching-copy safeguards, and leave the instructions in /support#local-import. Retain the existing version, December 18 dates, anchor and earlier entries. No change to downloads or app behavior.
+
+The draft rendered at 390 and 1280 pixels in isolated WebKit. The help link opened the local import instructions. Verify the exact diff, site checks, deployment, public wording and link. Retain the results in [release-note](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/desktop-5.16.120/release-note).
+
+00:42 EST — Verified exactly three customer-facing lines changed. All previous entries remain byte-identical. Both installer URLs, version consistency, checkout links and clicks, all 27 crawl dates and the HTML validator passed. WebKit verified the approved text, help link, date, heading, following release and page width on the edited source at both sizes. The release page already carries today’s date in the sitemap and middleware. [Deployment receipt and live checks](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/desktop-5.16.120/release-note/verification.md) record the result after merge.
+
+## 2026-12-18 00:28 EST — Desktop 5.16.120 | desktop downloads live and site checks complete
+
+Both installers returned HTTP 200 and their public SHA-256 digests match the release archive. The uploader verified all 12 versioned files and four feeds in both locations. Both updater paths successfully downloaded the full packages after range requests received HTTP 200. No change to delivery configuration. Ran scripts/update-version.sh 5.16.120 to update index.html (hero, structured version and footer), get.html (both downloads and label) and the remaining sitemap dates. Together with the support page, the three changed indexable pages have December 18 sitemap and Last-Modified dates. The download handoff remains noindex. Reread release-notes.html and support.html for customer actions, confirmation and Undo.
+
+The version check passed, including checkout links, click tests and both live installers. Crawl freshness passed for all 27 pages, the HTML validator passed, and isolated WebKit verified both desktop download paths, iPhone routing, the release note, the help link and support search at 1280 and 390 pixels. No Chrome session or live purchase was used. Publish via the normal main deployment and verify the cache purge, production pages, headers and links. The [5.16.120 release record](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/Release-5.16.120.md) holds the exact deployment and final live results after merge.
+
+## 2026-12-18 00:06 EST — Desktop 5.16.120 | website verification in progress
+
+Draft checks passed offline in WebKit at 1280 and 390 pixels, including the link to /support#local-import and the “Keep originals” search result. The first check expected a mixed-case date. The site's existing CSS converts dates to uppercase, confirmed by the passing corrected check and screenshots. No site change was needed for this test. See [draft results](/Users/danieldavis/Dev/GenCatalog-artifacts/2026-12-18/desktop-5.16.120/site-draft-fixed.log). Both download links remain on 5.16.119 while the desktop installers are being verified.
+
+## 2026-12-18 00:01 EST — Desktop 5.16.120 | draft instructions
+
+Drafted release-notes.html and the Local Media Import section of support.html. Keep originals is selected on each batch. Explained explicit review and confirmation, eligible size and paths, changed files, watched folders, syncing and safe Undo. The HTML validator passed. The December 18 support sitemap date and the three Last-Modified entries are staged locally for the release. The updater script will set the homepage and release-notes sitemap dates after both verified installers are downloadable. No website publication yet.
+
+## 2026-12-17 23:56 EST — Desktop 5.16.120 | release preparation
+
+Preparing the approved Mac and Windows release pages from site revision 903f608. The current 5.16.119 download archive and all four feed objects match. The desktop feature is merged in 2ndActLabs/GrokCatalog#306. No website publication until both new installers, integrity checks and update feeds pass. The desktop release branch is temporarily gated by concurrent iOS work. No changes to that checkout.
+
+Plan to update the local import and Undo instructions in support.html, add a customer-facing release note in release-notes.html, and use scripts/update-version.sh for index.html, get.html and sitemap.xml only after versioned downloads are live. Align the three indexable page dates with functions/_middleware.js. Verify version consistency, checkout, HTML, crawl metadata, the published pages, desktop/mobile layouts and both public links. No Chrome or user catalog interaction.
+
+## 2026-12-17 — Chrome extension 5.152.13
+
+Daniel submitted 5.152.13. The public Web Store listing showed this version at 03:56 UTC on December 18, still December 17 in New York. The remote shipped/extension/5.152.13 tag points at 3ce6a6a. The tested ZIP matched all 65 source files. Published guidance covers reloading Gemini Library, scrolling to load images, scanning, downloading ready items and backfilling prompts. Desktop 5.16.119 supports the full-size JPEG and PNG files. The sitemap and Last-Modified values already reflect the same local release date.
+
+## 2026-12-17 — Desktop 5.16.119
+
+Updated the Mac and Windows downloads, homepage, structured version, release notes, sitemap and Last-Modified dates. The Gemini note gives the required Chrome version for JPEGs. Hold the Chrome release announcement for a confirmed public listing. Both public installers returned 200. The version, checkout and HTML checks passed. Isolated Chromium confirmed both download targets, homepage versions and the release note at widths 390 and 1280.
+
+## 2026-12-15 — Desktop 5.16.118 release notes correction
+
+Removed the anonymous analytics section from the 5.16.118 entry. The duplicate review and watched folder guidance remain unchanged.
+
+## 2026-12-15 — Desktop 5.16.118
+
+Updated Mac and Windows links, the homepage version, release notes, sitemap and Last-Modified dates. The support guide distinguishes 5.16.118 from earlier versions for watched originals, Vault copies, Trash and duplicate review. The Chrome release notes stay at 5.152.11 until the next store publication is confirmed.
+
+Version check verified both installers over HTTPS. Crawl and HTML checks passed. Local Chromium checked release notes, support search and section links at 390 and 1280 pixels.
+
+## 2026-12-15 — Desktop and companion support guide
+
+Updated support.html for desktop 5.16.117 and the iPhone and iPad 1.0 listing. Grouped navigation by task, kept existing fragments and ranked support search by topic and terms. Corrected Mac, trial, pairing, Trash and maintenance guidance. Added watched folders, recipe and library workflows, backups, mobile sync, sharing, storage and App Lock. Watched-original removal and duplicate cleanup remain separate desktop issues. Updated both llms references and the support date in sitemap.xml and functions/_middleware.js.
+
+Checked release source, package and listing. Simulated file operations and duplicate and trial checks used no customer data. Local Chromium and WebKit checks covered eight layouts from 320 to 1360 px, 19 search queries, keyboard and pointer navigation, old fragments, mobile cold open and reload. The direct jump fixes an intermittent WebKit reload position with long smooth scrolling. Site crawl, HTML middleware, subscription, checkout, version and download checks passed.
+
+## 2026-12-10 — Desktop 5.16.117
+
+Updated desktop downloads and release notes for the Catalog overview filter fix. Refreshed homepage and release notes dates.
+
+## 2026-12-08 — Chrome extension 5.152.11
+
+Added the approved Grok chat prompt and button placement notes to release-notes.html and refreshed its sitemap.xml and functions/_middleware.js dates. The Chrome Web Store lists 5.152.11. Desktop downloads are unchanged.
+
+## 2026-12-04 — Homepage recipe wording
+
+Simplified “a clean PNG” to “a PNG” in Share the recipe. Version, checkout, subscription, HTML and crawl checks passed.
+
+## 2026-12-04 — Clarify who handles billing
+
+Stripe identifies itself as Merchant of Record for Managed Payments at https://stripe.com/privacy. Updated privacy, terms, refunds, FAQ and homepage structured data to distinguish Stripe from the Link receipt customers receive. Linked both providers’ privacy policies and explained existing Lemon Squeezy billing. Strengthened the subscription copy check to catch the previous misidentification.
+
+## 2026-12-04 — Clarify the checkout change in the 5.16.116 release notes
+
+Named Stripe and Lemon Squeezy, reassured existing buyers that their licenses still work, and kept activation instructions for new subscribers. The sitemap and middleware already use today’s publication date.
+
+## 2026-12-04 — Release desktop 5.16.116 and Stripe checkout for new annual sales
+
+Updated the download and version references, release notes, checkout destinations, billing help, policies, sitemap dates and HTTP validator tests. Existing subscriptions continue with their current provider. Windows remains unsigned.
+
+The private live purchase produced a receipt and a license email confirmed by the buyer. The packaged Mac licensing service accepted the matching key and revalidated after process restart with OS storage. The full refund succeeded and the test subscription was canceled. Stripe delivered the original and replayed paid invoice with HTTP 204. Replay after refund left one revoked key and zero seats. The desktop denied acquisition on revalidation. No existing customers were transferred.
+
+## 2026-12-03 — Prepare new annual purchases through Stripe
+
+Private checkout changes cover the purchase button, structured offers, billing help, privacy, terms, refunds and crawl metadata. Existing buyers can find their current billing provider and request their original key before buying again. The draft check pins the intended production destination, rejects sandbox and retired checkout links and checks billing help. Full draft, middleware, crawl freshness and checkout click checks passed locally. Hold publication for the production purchase and desktop activation test. Refresh release dates and public version surfaces at publication.
+
+## 2026-12-02 — Rehearse a Stripe Payment Link click
+
+The existing site click handler emitted no checkout event for a Stripe Payment Link. The new branch in analytics.js recognizes the HTTPS buy.stripe.com origin, leaves the purchase URL intact, and emits a single checkout_click with a fixed label and the website page without its query or fragment. It omits the destination, buyer data, referrer and campaign values. The published Subscribe button still points to Lemon. The release check and checkout PR workflow both run scripts/test-checkout-click.mjs against the site script. Coverage includes nested click targets, synthetic email and reference parameters, a download-like fragment, unrelated domains, and existing Lemon attribution and download clicks. The release, crawl and HTML middleware checks passed. This checks the site's explicit event with a local gtag stub. Before cutover, inspect the GA4 property's enhanced-measurement outbound clicks and verify actual tag traffic on an isolated preview. If site PR #83 lands, reconcile its replacement analytics implementation and rerun these checks.
+
+## 2026-12-02 — Check the website checkout before release
+
+At site main `3b8918e1`, the version and download check passed in an unpublished copy after the homepage Subscribe button was changed to a Stripe sandbox link. The existing subscription draft checker looked for the annual URL anywhere in the homepage, including structured data.
+
+`scripts/check-subscription-draft.mjs --checkout-only` checks the actual Subscribe anchor, the subscription link in llms.txt and the priced annual offers on all eleven offer pages. It looks for Stripe test Payment Links, test Checkout Session URLs and the known Lemon staging checkout in the public HTML, both LLM text files, top-level JavaScript and Pages redirects. `scripts/update-version.sh --check` runs it before release artifact checks. The pull-request workflow runs the same checkout check with read-only repository permissions.
+
+Eighteen isolated wrong-destination cases failed as expected, including the button alone and each structured offer separately. The unmodified site passed checkout, crawl freshness, HTML middleware and release checks. Both 5.16.115 installer URLs returned 200. The broader historical subscription draft check still reports the pre-existing mobile footer wording discrepancy. No customer-facing files, purchase settings or destinations changed.
+
+## 2026-11-24 — App Store launch website update
+
+Daniel approved the ten-file scope, checks, and publication. Prepared from current origin/main in /private/tmp/gencatalog-site-app-store-20261124; the unrelated dirty canonical website checkout is untouched. Files: index.html (launch banner), mobile.html (release copy, metadata and direct App Store actions), get.html (iPhone/iPad App Store handoff including desktop-mode iPad detection), support.html (installation/update/support instructions), release-notes.html (November 24 launch), llms.txt and llms-full.txt (current distribution and prerequisites), sitemap.xml and functions/_middleware.js (matching freshness), and this log. Historical beta release entries remain historical. No desktop or extension version changes.
+
+The public Apple listing returned HTTP 200 and confirms a free iPhone/iPad companion, iOS/iPadOS 18 minimum, and sample-library exploration. Interface Craft's expectation-setting and truthful-state principles guide direct App Store links with the desktop-library prerequisite beside them, and coherent iOS download-page instructions. Preserve the existing page design and keyboard-accessible device tabs. No new design dependencies or assets.
+
+Page freshness uses November 25 UTC, the actual verification/deployment day, while the customer launch date is November 24 in Daniel's America/New_York timezone. Use UTC commit dates so the required crawl check agrees after commit. Required verification: site crawl and middleware validators, version/download guard, scoped diff and sitemap review, browser layout/link/keyboard checks including iPad desktop mode and non-target desktop/Android flows, then matching Pages deployment/cache workflow and canonical live readback. Validation passed: crawl freshness (27 pages), HTML middleware validators, version/artifact guard (all desktop surfaces 5.16.112; both installers HTTP 200), diff whitespace and XML parsing. Browser checks passed in Chromium at 320/390/820/1440px for mobile layout, image loading, keyboard device tabs, visible focus, and App Store navigation; homepage banners at desktop/mobile sizes; download behavior for iPhone, desktop-mode iPad, Mac, Windows, and Android; no-JavaScript mobile links; and WebKit iPhone layouts/links. Screenshots reviewed for mobile overview and download handoff. External analytics and installer requests were stubbed in local browser checks; this is browser emulation, not a physical-device test. Receipts and screenshots: /private/tmp/gencatalog-app-store-verification. The first browser assertion counted intentionally unloaded lazy images; corrected the harness and reran successfully. This site repository has no repo-hygiene-audit.sh; task scope/status checks show only the ten approved files. Production deployment and canonical live readback follow merge.
+
+## 2026-11-23 — Native iPhone/iPad privacy coverage
+
+Daniel approved this four-file privacy update and public deployment as part of App Store submission. Describe build 20 direct desktop connections, local storage and Keychain, pairing permissions, system biometrics, optional Tailscale and user-directed sharing. Scope existing analytics disclosures to desktop/extension or website. Only privacy.html, privacy freshness in sitemap.xml/functions/_middleware.js and this log change. Preserve unrelated canonical checkout work; this clean publication clone starts from current origin/main.
+
+Validation passed: crawl freshness (27 pages), HTML middleware validators, version/artifact guard (both 5.16.112 installers HTTP 200), sitemap XML, scoped whitespace/diff review. The first network-sandbox artifact probe returned 000; the network-enabled rerun passed. Verify rendered policy and matching production deployment/cache workflow with canonical mobile-policy readback after merge. App Store submission and expedited-review request are separate outcomes.
+
+## 2026-11-15 — Desktop 5.16.111 paired release preparation
+
+Authorized by Daniel's desktop shipment request. Scope: release notes, guarded index/get version surfaces, and this log. November15 freshness dates remain current. Copy describes compact overview counts/activity, selected Favorites, and desktop support for the matching mobile update still in testing. Version helper waits for public artifacts. Required checks: version/artifact guard, crawl freshness, HTML validators, sitemap, Pages/cache workflow and canonical readback. Primary dirty checkout untouched.
+
+Both public installers return200; guarded version update/check, crawl freshness27pages, HTML middleware and sitemap/whitespace checks passed. Deployment and canonical readback remain after merge.
+
+## 2026-11-15 — Desktop 5.16.110 overview restoration release
+
+Daniel approved the restored collapsible overview and authorized desktop packaging/publication. Paired site scope: release-notes.html, guarded index.html/get.html version updates after public installers are available, and this log. Existing November 15 sitemap/middleware freshness dates are still correct. Preserve the primary checkout's unrelated work; reuse this clean publication clone. Required checks: installer availability, guarded version consistency, crawl freshness, HTML middleware, sitemap XML, production Pages/cache workflow and canonical page readback.
+
+Both public installers return HTTP 200. Guarded version update and consistency/download check, crawl freshness (27 pages), HTML middleware tests, sitemap XML and diff checks passed. Production deployment and canonical readback follow merge.
+
+## 2026-11-15 — Desktop 5.16.109 sidebar tag contrast correction
+
+Corrective release after Daniel reported black unselected tag labels in 5.16.108. Customer copy describes readable tag names; change only release-notes.html, version/download surfaces in index.html/get.html through the guarded helper, and this log. Existing November 15 sitemap/middleware dates remain correct. Verify public installers before version bump, then version consistency, crawl freshness, HTML middleware, sitemap XML, matching production deployment/cache refresh and canonical readback. No other sidebar behavior, mobile or extension release.
+
+Both public installers return HTTP 200. Guarded version update, all version surfaces/download checks, crawl freshness (27 pages), HTML middleware tests, sitemap XML and diff checks passed. Matching production deployment and canonical readback remain post-merge checks.
+
+## 2026-11-15 — Desktop 5.16.108 compact sidebar release
+
+Daniel approved the compact sidebar and requested shipment with customization deferred. Update only index.html/get.html desktop version/download surfaces, release-notes.html with the customer-facing sidebar benefits, sitemap.xml and functions/_middleware.js freshness dates, and this log. Preserve the unrelated dirty primary checkout; this clean release clone comes from current main.
+
+Desktop packages passed final platform/startup/installer checks, exact Mac zoom and keyboard review, and read-only real-catalog filter/sort parity. Site version bump must follow public desktop artifact availability. Required site validation: version/artifact guard, crawl freshness, HTML middleware validators, sitemap XML and diff checks; then matching production Pages/cache-refresh deployment and canonical homepage/get/release-note readback. No customization or Dzine extension release is included.
+
+Prepared site validation passed: all five version surfaces at 5.16.108; both public installers return 200; crawl freshness checks passed for all 27 sitemap/indexable pages; HTML middleware, sitemap XML and whitespace checks passed. Production deployment and public page readback remain the final publication steps.
+
+## 2026-11-08 — Match crawl metadata to merged release date
+
+The production freshness check uses the merged page commit date (November8), while the pre-merge dirty-file check used current UTC (November9). Align only homepage/release-note sitemap and middleware dates with the actual merged page commit. No customer copy/version changes. Re-run normal validators and production deployment/cache refresh; first run42556632653 failed before cache purge and is not counted as successful.
+
+## 2026-11-08 — Desktop5.16.106 publication
+
+Daniel approved the release copy with a smoother final sentence, and authorized desktop publication. Release notes describe lower desktop memory usage for extension uploads, serialized incoming uploads and support for future phone/tablet sync improvements. Matching mobile update remains upcoming; no claim of crash resolution or extension5.149 availability. Existing5.148 Web Store review untouched.
+
+Only index.html/get.html version surfaces, release-notes.html, sitemap.xml freshness, functions/_middleware.js Last-Modified entries and this log change. Use version helper after exact desktop artifacts are public; validate crawl freshness, HTML validators, artifact/version guard and live production copy via the normal main-branch Pages/cache-refresh workflow. Download artifacts/feed hashes independently verified by desktop publication workflow.
+
+## 2026-11-01 — Explain desktop 5.16.105 in customer language
+
+Rewrote only the 5.16.105 release entry after Daniel flagged “native” and
+“companion” as unexplained jargon. The entry now explains what the iPhone/iPad
+app does, how keeping library filenames helps when sharing originals or saving
+to Files, which versions are required on each device, and why the desktop-only
+workflow is unchanged. The October 30 phone/tablet distribution limitation is
+explicitly historical; this correction makes no claim about current TestFlight
+availability. Product scope was checked against the released desktop filename
+field, the original-file share exporter, and the recorded build-14 release proof.
+
+Changed release-notes.html, its sitemap date, its Last-Modified map entry, and
+this log. Existing layout and all other release entries are preserved. The dirty
+primary site checkout is untouched; work uses a clean clone of current main.
+Crawl freshness, HTML middleware validation, sitemap XML, version consistency
+and both public installer URLs passed. Whitespace and production readback are
+checked before closeout. Codex owns publication and verification through the
+existing main-branch deployment/cache-refresh flow.
+
+## 2026-10-30 — Correct extension-dependent release wording
+
+The 5.16.103 desktop notes now describe only the available cross-platform badges
+and logo filter reset. Removed the same-quality Grok re-save reference-repair claim:
+that workflow requires extension 5.146, uploaded as a publisher draft but not yet
+submitted/published. Desktop 5.16.103 and its updater feeds are published; the
+fresh-save fix remains separate PR257. No product code or version changes.
+
+Changed only release-notes.html and this log. Current same-day sitemap/middleware
+dates remain accurate. Version/artifact guard, crawl freshness, HTML validator and
+diff checks passed. Next: merge, verify matching production deployment and canonical
+release-notes readback, then close this isolated worktree. Codex owns verification.
+
+## 2026-10-30 — Desktop 5.16.103 release surfaces
+
+Updated index.html and get.html to desktop 5.16.103 only after both final installers
+were public and byte-verified. release-notes.html describes cross-platform grid
+resolution badges, the logo filter reset, and missing-only Grok re-save reference
+repair. It does not announce extension 5.146 as available: the ZIP is uploaded to
+the publisher draft; review submission/publication are separate states. The fresh-save
+reference-loss fix is separate and is not claimed as released.
+
+All 16 desktop artifact/feed URLs passed final readback, including final stapled
+Mac DMG/ZIP and Windows installer. Evidence: /Users/danieldavis/Dev/builds/release-5-16-103.
+Version/artifact guard, crawl freshness (27 pages), HTML validator, diff checks and
+isolated 390px/1440px release-note layout passed. Existing same-day sitemap and
+Last-Modified dates already match; no unrelated dates or content changed.
+This isolated linked worktree preserves the primary checkout's unrelated edits.
+Next: merge, verify the matching Pages deployment and canonical homepage/get/
+release-notes, and close this release worktree. Codex owns deployment verification.
+
+## 2026-12-22 22:00 EST | PR #83 privacy follow-up
+
+The original branch (4055209) was two commits ahead and 87 behind site main
+98a1aa2. Preserve the original October record below alongside the complete
+subsequent site history. Daniel requested an updated PR, with no new tracking,
+production rollout, live configuration, checkout, pricing or routing changes.
+
+Both Git and GitHub report conflicts. The two files are this log and analytics.js.
+The automatic get.html merge retains the newer App Store path and current
+installer versions. Check the actual post-merge contract, including the public
+extension's hyphenated onboarding source, both iPad user agents, manual mode,
+current Stripe click and missing or blocked analytics scripts. Do not revive
+the retired Lemon purchase builder, send test events or open checkout.
+
+**22:03 EST, implementation and verification.** Combining the October code
+with the newer pages lost Stripe events, failed the retired-checkout check and
+broke the old mobile test fixture. The released extension's onboarding source
+also became unknown. The December Stripe cutover (#115) and App Store handoff
+supersede the four-field Lemon checkout proposal and the old iOS homepage link.
+
+- Kept the current iOS, Android, Windows, Mac, manual mode, version and timer
+  code in `get.html`. Inline fixed labels remove the dependency on a blocking
+  analytics script and handle the extension spelling. Search/referral buckets
+  use the immediate referrer. Unknown or repeated input cannot set new labels.
+  No GA loader or redirect event here. In `r.html`, the download link carries
+  no campaign fields and requests an origin-only referrer.
+- `analytics.js` and the handoff only remove the old storage key. Keep the
+  three existing click types with fixed labels on other pages and leave Stripe
+  URLs unchanged. `scripts/test-checkout-click.mjs` no longer expects private
+  source data on a retired checkout. `scripts/check-subscription-draft.mjs`
+  no longer requires that retired implementation. Reuse the current read-only
+  checkout PR job for the full check and `scripts/test-download-privacy.mjs`,
+  avoiding an extra workflow or deployment trigger.
+- Syntax, VM privacy and click tests, all 54 JSON-LD blocks, checkout, XML,
+  middleware, version 5.16.123 and installer HEADs passed. During integration
+  the crawl script treated 18 upstream files as dirty relative to October.
+  Rechecking this tree against the current main index passed 27/27 without
+  retimestamping any upstream page. WebKit and Chromium replay passed on six
+  emulated configurations with installer requests intercepted. No checkout,
+  telemetry, billing data, external downloads service or hosting changes.
+  Next, commit the disclosure and its two dates as a non-merge change and
+  recheck history normally. Review only. Do not merge or publish.
+
 ## 2026-10-18 — Download and checkout privacy correction
 
 Daniel approved this fix together with annual accounting and weekly cohort

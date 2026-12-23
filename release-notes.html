@@ -246,7 +246,557 @@
 <main class="page">
     <div class="page-label">Changelog</div>
     <h1>Release Notes</h1>
-    <p class="intro">Track what is new in GenCatalog across desktop and extension updates.</p>
+    <p class="intro">Track what is new in GenCatalog across desktop, extension, and mobile updates.</p>
+
+    <article class="release" id="desktop-5-16-123">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.123</h2>
+                <div class="release-date">December 20, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>App polish</h2>
+            <p>General improvements and refinements throughout the app.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-122">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.122</h2>
+                <div class="release-date">December 18, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Retry imports on exFAT drives</h2>
+            <p>If you saw “Library file changed during import” in 5.16.120 or 5.16.121, you can now try again. By default, GenCatalog skips files already in your catalog.</p>
+            <p>This update leaves any extra copies from earlier attempts on your drive.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-120">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.120</h2>
+                <div class="release-date">December 18, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Clean up after an import</h2>
+            <p>You can now move the original files to the Trash or Recycle Bin without leaving GenCatalog.</p>
+            <p>Your originals stay where they are unless you confirm the move. GenCatalog skips any file that doesn’t match the copy in your library. <a href="/support#local-import">How it works</a></p>
+        </div>
+    </article>
+
+    <article class="release" id="extension-5-152-13">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">Chrome Extension 5.152.13</h2>
+                <div class="release-date">December 17, 2026</div>
+            </div>
+            <span class="pill">Extension</span>
+        </div>
+        <div class="change">
+            <h2>Scan your Gemini Library again</h2>
+            <p>GenCatalog now finds generated images in Gemini’s updated Library and saves the full-size files Gemini provides. Use desktop version 5.16.119 or later for both JPEGs and PNGs.</p>
+            <p>Reload Gemini Library and scroll through the images you want to save. In the GenCatalog extension, choose Gemini and click <strong>Scan</strong>. Use <strong>Download</strong> to save ready items and <strong>Backfill prompts</strong> for images missing a prompt.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-119">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.119</h2>
+                <div class="release-date">December 17, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Save full-size JPEGs from Gemini</h2>
+            <p>GenCatalog now imports the full-size JPEG or PNG that Gemini provides without converting it. If Gemini sends a higher-resolution copy of an image you’ve already saved, GenCatalog updates the existing entry.</p>
+            <p>For JPEG downloads, use Chrome extension 5.152.13 or later with this desktop update.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-118">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.118</h2>
+                <div class="release-date">December 15, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Review identical copies before moving them to Trash</h2>
+            <p>In Settings → Maintenance, choose Scan under Review duplicates. You’ll see which files will stay and which will move to Trash. GenCatalog keeps the oldest eligible copy and checks the files again when you confirm. You can restore copies from Trash. Routine maintenance skips duplicate cleanup.</p>
+        </div>
+        <div class="change">
+            <h2>Watched originals stay in their folders</h2>
+            <p>Removing an entry or emptying Trash leaves the original in its watched folder. If you want an encrypted copy in Private Vault, import a separate copy first. The original remains outside the Vault and unencrypted.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-117">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.117</h2>
+                <div class="release-date">December 10, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Catalog overview follows your platform filters</h2>
+            <p>When you reset filters to show all platforms, the strikethroughs disappear and the colored bar returns to full brightness. When you open a saved search, only excluded platforms are crossed out.</p>
+        </div>
+    </article>
+
+    <article class="release" id="extension-5-152-11">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">Chrome Extension 5.152.11</h2>
+                <div class="release-date">December 8, 2026</div>
+            </div>
+            <span class="pill">Extension</span>
+        </div>
+        <div class="change">
+            <h2>More reliable image and video prompts in Grok chats</h2>
+            <p>GenCatalog now saves prompts more reliably when capturing images and videos directly from Grok conversations.</p>
+            <ul>
+                <li><strong>Image prompts</strong> — GenCatalog captures the detailed prompt Grok provides, including any additional instructions it adds to your original request.</li>
+                <li><strong>Video prompts</strong> — GenCatalog can now recover your original chat instructions when Grok doesn't provide a prompt with the generated video.</li>
+                <li><strong>Improved button placement</strong> — Save and Favorite now appear in the upper-right corner, keeping Grok's Download and Make Video controls accessible.</li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-116">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.116</h2>
+                <div class="release-date">December 4, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>A new checkout for GenCatalog</h2>
+            <p>We now use Stripe for new annual subscriptions. If you purchased through Lemon Squeezy, you’re all set. Your license still works and there’s nothing you need to do.</p>
+            <p>Just subscribed through Stripe? Install this update and enter the key we emailed you in Settings → License.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-115">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.115</h2>
+                <div class="release-date">November 30, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>New GIF filter</h2>
+            <p>Select <strong>GIFs</strong> in the sidebar to show only GIFs in your library.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-114">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.114</h2>
+                <div class="release-date">November 30, 2026</div>
+            </div>
+            <span class="pill">Mac</span>
+        </div>
+        <div class="change">
+            <h2>Sidebar scrolling on Mac</h2>
+            <p>As you scroll, the sidebar now stays below the red, yellow, and green window buttons.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-113">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.113</h2>
+                <div class="release-date">November 30, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Fixed inflated counts in Top prompts</h2>
+            <p>Different prompts used to get counted together if they started with the same words. Now the count shows how many creations used the same full prompt.</p>
+        </div>
+        <div class="change">
+            <h2>Keep both prompts on an image-to-video Recipe Card</h2>
+            <p>When you edit an image and animate it, the card preview, Copy PNG, and Export PNG include the saved image edit and video prompts with separate labels. Open an existing card and export it again to get the updated PNG.</p>
+        </div>
+    </article>
+
+    <article class="release" id="companion-app-store-launch">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog for iPhone and iPad</h2>
+                <div class="release-date">November 24, 2026</div>
+            </div>
+            <span class="pill">App Store</span>
+        </div>
+        <div class="change">
+            <h2>Now available on the App Store</h2>
+            <p>Your creative library is ready to go with you. GenCatalog for iPhone and iPad is now available as a free download from the App Store.</p>
+            <ul>
+                <li><strong>Find and revisit your creations.</strong> Browse images and videos from your desktop library, search their prompts and details, and rediscover work worth another look.</li>
+                <li><strong>Organize and share.</strong> Mark favorites, rate creations, manage tags, and add work to existing collections while connected to your computer. Share originals or make a Recipe Card with the details you choose.</li>
+                <li><strong>Keep selected work with you.</strong> Download originals or existing collections for offline browsing and sharing.</li>
+                <li><strong>Try it first.</strong> Explore the included sample library before connecting your own.</li>
+            </ul>
+            <p>Requires iOS or iPadOS 18 or later. To connect your own library, use GenCatalog for Mac or Windows; capture and import remain on desktop. Keep your computer awake with GenCatalog running for syncing and media you have not downloaded.</p>
+            <p><a href="https://apps.apple.com/us/app/gencatalog/id6823370423">Download on the App Store</a> · <a href="/mobile">Explore the mobile app</a> · <a href="/support#mobile">Setup and help</a></p>
+        </div>
+    </article>
+
+    <article class="release" id="companion-0-1-0-20">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">iPhone and iPad beta 0.1.0 (20)</h2>
+                <div class="release-date">November 15, 2026</div>
+            </div>
+            <span class="pill">TestFlight</span>
+        </div>
+        <div class="change">
+            <h2>Organize on the go, see new creations sooner</h2>
+            <ul>
+                <li><strong>Add images and videos to collections.</strong> Open a creation, tap Collections, and choose where it belongs. Add or remove it from existing collections, including empty ones, and see the changes on your computer.</li>
+                <li><strong>See new creations while your library catches up.</strong> Recent items appear as syncing continues in the background, so you can start browsing sooner.</li>
+                <li><strong>Spend less time syncing.</strong> Return visits check for library changes instead of scanning the entire catalog each time.</li>
+                <li><strong>Pull down to refresh.</strong> Refresh your catalog reliably, even when it has only a few items or is empty.</li>
+                <li><strong>A familiar privacy screen.</strong> The GenCatalog logo now appears while your library is covered during unlocking.</li>
+            </ul>
+            <p>Available to internal and external TestFlight testers. Update GenCatalog on your Mac or Windows computer to 5.16.112 or later for collection editing and the latest sync improvements. New collections are still created on your computer. <a href="/mobile">Explore the iPhone and iPad beta</a>.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-112">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.112</h2>
+                <div class="release-date">November 15, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Organize collections from your phone or tablet</h2>
+            <p>This desktop update supports adding images and videos to existing collections from the GenCatalog iPhone and iPad beta, build 20 or later. Open a creation, tap Collections, and choose where it belongs. Empty collections are available too, and changes appear on your computer.</p>
+            <p>Update GenCatalog on both devices to use collection editing. New collections are still created on your computer.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-111">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.111</h2>
+                <div class="release-date">November 15, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>More useful at a glance</h2>
+            <p>The collapsed catalog overview now shows image and video counts and recent activity alongside your total. Favorites stays highlighted while its filter is active.</p>
+        </div>
+        <div class="change">
+            <h2>Ready for faster phone and tablet updates</h2>
+            <p>This desktop update supports showing new items sooner and sending only library changes to the updated iPhone and iPad app. The matching mobile update is in testing; keep your Mac or Windows app up to date to use it when available.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-110">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.110</h2>
+                <div class="release-date">November 15, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Your catalog at a glance</h2>
+            <p>The catalog overview is back at the top of the sidebar, with your total, recent activity, and platform breakdown. Collapse it for more room to browse; your total stays visible and GenCatalog remembers your choice.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-109">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.109</h2>
+                <div class="release-date">November 15, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>App polish</h2>
+            <p>Tag names in the sidebar are now clearly readable against the dark background.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-108">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.108</h2>
+                <div class="release-date">November 15, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>A more useful sidebar</h2>
+            <p>Search, sorting, and your catalog total are now easier to reach. Dedicated Saved Searches and Collections buttons open focused panels, and you can find a saved search by name.</p>
+            <p>Filters are grouped in a more compact layout, with selected values visible even when a section is collapsed. Your existing saved searches and filtering choices continue to work, and Rediscover, Slideshow, Compare, and Stats remain close at hand.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-106">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.106</h2>
+                <div class="release-date">November 8, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>More reliable large downloads</h2>
+            <p>Downloads from the browser extension now use less desktop memory. Incoming uploads are handled one at a time, reducing resource pressure when downloading large videos or using multiple browser profiles.</p>
+            <h2>Support for smarter iPhone and iPad syncing</h2>
+            <p>This update adds desktop support for skipping unchanged library transfers. Smarter syncing will become available when the matching iPhone and iPad update is released.</p>
+        </div>
+    </article>
+
+    <article class="release" id="companion-0-1-0-15">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">iPhone and iPad beta 0.1.0 (15)</h2>
+                <div class="release-date">November 4, 2026</div>
+            </div>
+            <span class="pill">TestFlight</span>
+        </div>
+        <div class="change">
+            <h2>More control over your library</h2>
+            <ul>
+                <li><strong>Protect your library.</strong> Turn on App Lock in Settings and choose a separate six-digit GenCatalog PIN. You can also enable Face ID or Touch ID. Your library is covered when you leave the app, and video pauses while it is locked. App Lock is off until you choose to set it up.</li>
+                <li><strong>Browse collections your way.</strong> Sort by newest, oldest, title, rating, or catalog order, and jump back to the newest creations after scrolling.</li>
+                <li><strong>Give artwork more room.</strong> Hide the details panel while viewing a creation and bring it back when you need it. Resolution, file size, and tags are easier to find in the details.</li>
+                <li><strong>Keep original filenames.</strong> Share or save an original image or video with its library filename, making it easier to match to the copy on your computer.</li>
+            </ul>
+            <p>Original filenames require desktop 5.16.105 or later and a refreshed library. If you forget your GenCatalog PIN, you can change it only if you previously enabled biometrics and your biometric enrollment has not changed. <a href="/mobile">Learn about the companion beta</a>.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-105">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.105</h2>
+                <div class="release-date">October 30, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Keep filenames when sharing from iPhone or iPad</h2>
+            <p><a href="/mobile">GenCatalog’s iPhone and iPad app</a> lets you browse the images and videos in your computer’s GenCatalog library. This Mac and Windows update supports keeping the filename from that library when you share an original image or video from your phone or tablet, including saving it to Apple’s Files app. That makes the shared file easier to match to the copy on your computer.</p>
+            <p><strong>Both apps need updating:</strong> GenCatalog 5.16.105 or later on your computer, and version 0.1.0 (build 14) or later on your iPhone or iPad. The iPhone and iPad update was still awaiting release to all testers when 5.16.105 launched. Updating the desktop app alone does not enable this improvement.</p>
+            <p>If you use GenCatalog only on your Mac or Windows PC, this release does not change how you browse or export your library.</p>
+        </div>
+    </article>
+
+    <article class="release" id="extension-5-147">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">Chrome extension 5.147</h2>
+                <div class="release-date">October 30, 2026</div>
+            </div>
+            <span class="pill">Chrome</span>
+        </div>
+        <div class="change">
+            <h2>Keep reference links with saved Grok videos</h2>
+            <p>Newly saved Grok videos now retain available reference-image links more reliably. Existing reference information is preserved.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-104">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.104</h2>
+                <div class="release-date">October 30, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Find creations by account on your iPhone and iPad</h2>
+            <p>This desktop update supports account filtering and account labels in the new GenCatalog companion beta. Update your desktop app, then refresh your library on your iPhone or iPad to see the accounts saved with your creations.</p>
+        </div>
+    </article>
+
+    <article class="release" id="companion-0-1-0-13">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">iPhone and iPad beta 0.1.0 (13)</h2>
+                <div class="release-date">October 30, 2026</div>
+            </div>
+            <span class="pill">TestFlight</span>
+        </div>
+        <div class="change">
+            <h2>More ways to browse your library</h2>
+            <ul>
+                <li><strong>Narrow your results.</strong> Filter by account, find untagged creations, or choose a creation-date range alongside search and your existing filters.</li>
+                <li><strong>Choose your grid.</strong> Switch between compact and comfortable cards, with account and tag information visible while browsing.</li>
+                <li><strong>Keep filters close on iPad.</strong> Use the sidebar to adjust your library view. On iPhone, open Filters above the grid.</li>
+            </ul>
+            <p>Account filters and labels require desktop 5.16.104 or later and a refreshed library. <a href="/mobile">Learn about the companion beta</a>.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-103">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.103</h2>
+                <div class="release-date">October 30, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Library browsing improvements</h2>
+            <p><strong>Resolution badges across platforms.</strong> Grid cards show saved video resolution and image dimensions for Dzine and other sources, as well as Grok, when dimensions are available.</p>
+            <p><strong>Reset your library filters.</strong> Click the GenCatalog logo to restore all sources and clear your filters. Returning from an item's details still keeps your browsing position.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-102">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.102</h2>
+                <div class="release-date">October 30, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>Find the right video, keep your place</h2>
+            <p>Filter your library by video resolution, and keep your account, search, filters and browsing position when you return or reload.</p>
+            <ul>
+                <li><strong>More accurate Grok video quality.</strong> Quality labels reflect saved video dimensions. Use Verify local quality to recheck an existing video without downloading or replacing it.</li>
+                <li><strong>Choose 1080p directly.</strong> Select 1080p when upgrading an individual Grok video, without first requesting 720p.</li>
+                <li><strong>Manage your saved searches.</strong> Rename a search, update it with your current filters, or delete it. Matching results continue to update as your library grows.</li>
+            </ul>
+        </div>
+        <div class="change">
+            <h2>App polish</h2>
+            <p>Lightbox videos now have playback controls alongside your catalog actions. Selected items have a clear Remove from collection action that keeps the media in your library. A larger mobile-access QR code is easier to scan.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-101">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.101</h2>
+                <div class="release-date">October 29, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows</span>
+        </div>
+        <div class="change">
+            <h2>More reliable companion library sync</h2>
+            <p>This desktop update supports the latest GenCatalog iPhone and iPad beta, with improvements for larger libraries and interrupted connections.</p>
+            <ul>
+                <li><strong>Keep a large sync moving.</strong> Temporary connection interruptions can resume from saved progress while the companion stays open.</li>
+                <li><strong>Browse a changing library reliably.</strong> New creations arriving during a sync appear on the next refresh, without disrupting the current scan.</li>
+                <li><strong>Find your computer's secure remote address.</strong> The companion can learn configured private HTTPS addresses alongside your Wi-Fi address.</li>
+            </ul>
+            <p>Your computer must remain awake with GenCatalog running for live library access. Creations you keep on your device remain separate from images and videos you save to Photos.</p>
+            <p><a href="/get">Download GenCatalog for Mac or Windows</a>.</p>
+        </div>
+    </article>
+
+    <article class="release" id="extension-5-145">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.99 + Chrome Extension 5.145</h2>
+                <div class="release-date">October 29, 2026</div>
+            </div>
+            <span class="pill">Mac + Windows + Chrome</span>
+        </div>
+        <div class="change">
+            <h2>Bring your GrokBot creations into GenCatalog</h2>
+            <p>Save the images and videos you generate in GrokBot to your searchable GenCatalog library, alongside your creations from other AI tools.</p>
+            <ul>
+                <li><strong>Save one or bring in a batch.</strong> Use the save button on supported media, or choose <strong>Grok Bots only</strong> to scan available Bot histories and download missing items.</li>
+                <li><strong>Keep the request behind the result.</strong> When an output can be reliably linked to your chat request, GenCatalog preserves that request and makes it searchable when no generation prompt is available. The text is clearly labeled as a chat request; existing generation prompts stay intact.</li>
+                <li><strong>Pick up where you left off.</strong> Paused imports keep their progress and can resume from another Grok tab after verifying the same account. Reopening the popup restores the job's counts and controls.</li>
+                <li><strong>Recover missing requests on earlier saves.</strong> Fill in available chat requests without replacing original files or changing existing prompts and timestamps. Items you intentionally excluded stay excluded.</li>
+            </ul>
+            <p><strong>Browser support:</strong> this covers GrokBot at <strong>grok.com</strong> in Chrome. The separate GrokBot desktop app is not supported.</p>
+            <p><strong>Requires GenCatalog Desktop 5.16.99 or later.</strong> <a href="/get">Download the desktop update for Mac or Windows</a> and use Chrome extension 5.145.</p>
+            <p>Supported Bot media includes JPEG and PNG images and MP4 videos up to 32 MB with supported Grok Imagine generation metadata. Uploads and reference attachments are skipped.</p>
+            <p><a href="/support#grok-bots">GrokBot saving and recovery guide</a></p>
+        </div>
+    </article>
+
+    <article class="release" id="extension-5-144">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">Chrome Extension 5.144</h2>
+                <div class="release-date">Available in the Chrome Web Store October 29, 2026</div>
+            </div>
+            <span class="pill">Extension</span>
+        </div>
+        <div class="change">
+            <h2>Save media from Grok Bot chats</h2>
+            <p>Save supported images and videos from Grok Bot conversations to your local catalog. Use the save button on an individual image or video, or choose <strong>Grok Bots only</strong> in the extension Settings to scan available Bot histories and download missing items.</p>
+            <p>Bot scans recognize items already in your catalog and respect items you previously excluded. You can close the popup while a download runs and reopen it to check progress.</p>
+            <p>Supported Bot media includes JPEG and PNG images and MP4 videos up to 32 MB with Grok Imagine generation metadata. Uploads and reference attachments are skipped. Some media may be skipped when generation metadata is missing or unsupported. Bot saves do not include exact generation prompts.</p>
+            <p><a href="/support#grok-bots">How to save and scan Grok Bot media</a></p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-98">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.98</h2>
+                <div class="release-date">Published October 25, 2026</div>
+            </div>
+            <span class="pill">Desktop</span>
+        </div>
+        <div class="change">
+            <h2>Easier tag cleanup</h2>
+            <p>Select a group of items, choose <strong>Tag</strong>, and switch the action to <strong>Remove tags</strong> to remove labels from the whole selection. Other tags stay intact, including on items selected across catalog pages.</p>
+            <p>Adding tags now keeps saved tags and item details in sync. Existing tags are preserved, and unsuccessful changes are reported so you can retry.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-97">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.97</h2>
+                <div class="release-date">Published October 18, 2026</div>
+            </div>
+            <span class="pill">Desktop</span>
+        </div>
+        <div class="change">
+            <h2>Fix for the 5.16.96 startup issue</h2>
+            <p>Fixes an issue that could prevent GenCatalog from opening after installing 5.16.96 on Mac or Windows.</p>
+            <p>If the app will not open, quit any remaining GenCatalog processes and <a href="/get">download and install 5.16.97</a> over your existing installation. You do not need to uninstall GenCatalog or delete your catalog or settings.</p>
+            <p>Includes the new catalog-page shortcuts: <strong>Cmd + Left / Right</strong> on Mac and <strong>Ctrl + Left / Right</strong> on Windows.</p>
+        </div>
+    </article>
+
+    <article class="release" id="desktop-5-16-96">
+        <div class="release-head">
+            <div>
+                <h2 class="release-version">GenCatalog 5.16.96</h2>
+                <div class="release-date">Withdrawn October 18, 2026</div>
+            </div>
+            <span class="pill">Desktop</span>
+        </div>
+        <div class="change">
+            <h2>Update withdrawn: startup issue</h2>
+            <p>We have withdrawn 5.16.96 because it can prevent GenCatalog from opening after installation. This release has been replaced by 5.16.97.</p>
+            <p>If you installed 5.16.96 and cannot open the app, quit any remaining GenCatalog processes and <a href="/get">download and install 5.16.97</a>. Do not delete your catalog or settings.</p>
+        </div>
+    </article>
 
     <article class="release" id="extension-5-143">
         <div class="release-head">

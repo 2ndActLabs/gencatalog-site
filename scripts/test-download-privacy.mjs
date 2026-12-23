@@ -1,61 +1,90 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
-const helper = fs.readFileSync(new URL('../analytics.js', import.meta.url), 'utf8');
-const html = fs.readFileSync(new URL('../get.html', import.meta.url), 'utf8');
-assert(!/googletagmanager|google-analytics|gtag\(|link_url|page_location|utm_term/.test(html));
+const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const html = read('get.html');
+assert.match(html, /<meta name="robots" content="noindex">/);
 assert.match(html, /<meta name="referrer" content="no-referrer">/);
-assert(!/setItem|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest|gtag\(/.test(helper));
-const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
+assert.doesNotMatch(html, /<script[^>]+src=|googletagmanager|google-analytics|gtag\(|utm_|link_url|page_location/);
+assert.doesNotMatch(read('r.html'), /<a[^>]*href="\/get"[^>]*data-campaign-link/);
+assert.match(read('r.html'), /<a[^>]*href="\/get" referrerpolicy="origin">/);
+const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+assert.doesNotMatch(code, /getItem|setItem|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest|document\.cookie/);
+const version = name => html.match(new RegExp("var " + name + " = '([0-9.]+)'"))[1];
+const mac = '/GenCatalog-' + version('MAC_VERSION') + '-universal.dmg';
+const win = '/GenCatalog-' + version('VERSION') + '-Setup.exe';
 
-function run({ ua = 'Windows', platform = 'Win32', search = '', referrer = '' } = {}) {
-  const elements = new Map();
-  const node = id => {
-    if (!elements.has(id)) elements.set(id, { hidden: true, classList: { add() {} } });
-    return elements.get(id);
-  };
-  let purged = 0;
-  const checkout = { href: 'https://secondactlabs.lemonsqueezy.com/checkout/buy/33e4fb54-df7e-4135-b850-b7fe008a7ddb?checkout[custom][email]=private&utm_term=private#private' };
+function run({ ua = 'Windows', platform = 'Win32', touch = 0, search = '', referrer = '', blocked = false } = {}) {
+  // Run the actual page script with no analytics helper or real requests.
+  const nodes = new Map();
+  function node(id) {
+    if (!nodes.has(id)) nodes.set(id, {
+      hidden: true, classList: { add() {} }, querySelector: selector => node(id + ' ' + selector)
+    });
+    return nodes.get(id);
+  }
   const document = {
-    readyState: 'complete', referrer, documentElement: { dataset: {} }, body: { classList: { add() {} } },
-    querySelectorAll: () => [checkout], addEventListener() {}, getElementById: node
+    referrer, documentElement: { dataset: {} }, body: node('body'),
+    getElementById: node, querySelector: node,
+    querySelectorAll(selector) {
+      assert.equal(selector, '.handoff-steps li > div');
+      return [1, 2, 3].map(node);
+    }
   };
   const location = new URL('https://gencatalog.app/get' + search);
+  const removed = [];
   const window = {
-    location, setTimeout: callback => callback(),
-    localStorage: { removeItem: key => { assert.equal(key, 'gc_attribution_v1'); purged++; }, getItem: () => { throw new Error('History must not be read'); }, setItem: () => { throw new Error('History must not be written'); } },
-    gtag: () => { throw new Error('No analytics calls are permitted'); },
-    fetch: () => { throw new Error('No analytics network calls are permitted'); }
+    location, setTimeout(fn) { fn(); },
+    get localStorage() {
+      if (blocked) throw new Error('Storage disabled');
+      return { removeItem: key => removed.push(key) };
+    }
   };
-  const context = { window, document, navigator: { userAgent: ua, platform }, location, URL, URLSearchParams, encodeURIComponent };
-  vm.runInNewContext(helper, context);
-  vm.runInNewContext(inline, context);
-  assert.equal(purged, 1);
-  const payment = new URL(checkout.href);
-  assert.deepEqual([...payment.searchParams.keys()].sort(), ['channel', 'schema', 'source', 'surface'].map(key => `checkout[custom][${key}]`).sort());
-  assert.equal(payment.searchParams.get('checkout[custom][source]'), 'website');
-  assert(!checkout.href.includes('private'));
-  assert.equal(checkout.rel, 'noreferrer noopener');
-  return { elements, document, api: window.GenCatalogAttribution };
+  runInNewContext(code, { window, document, navigator: { userAgent: ua, platform, maxTouchPoints: touch }, location, URL, URLSearchParams });
+  assert.deepEqual(removed, blocked ? [] : ['gc_attribution_v1']);
+  return { primary: node('primary').href, secondary: node('secondary').href, frame: node('download-frame').src };
 }
 
-for (const source of ['extension_onboarding', 'extension_verify', 'google_organic', 'private@example.invalid', '__proto__']) {
-  const { elements } = run({ search: '?source=' + encodeURIComponent(source) + '&channel=private&surface=private&utm_term=private&email=private' });
-  const url = new URL(elements.get('primary').href);
-  assert.match(url.pathname, /-Setup\.exe$/);
-  assert.deepEqual([...url.searchParams.keys()].sort(), ['channel', 'source', 'surface']);
-  assert(!url.toString().includes('private'));
-  assert.equal(elements.get('download-frame').src, url.toString());
+function check(options, source, channel = 'website', surface = 'website') {
+  const { primary, secondary, frame } = run(options);
+  const paths = options.platform === 'MacIntel' ? [mac, win] : [win, mac];
+  for (const [index, href] of [primary, secondary].entries()) {
+    const params = new URLSearchParams({ source, channel, surface });
+    assert.equal(href, 'https://downloads.gencatalog.app' + paths[index] + '?' + params);
+  }
+  const manual = new URLSearchParams(options.search).get('manual') === '1';
+  assert.equal(frame, manual ? undefined : primary);
 }
-const mac = run({ ua: 'Macintosh', platform: 'MacIntel', search: '?manual=1', referrer: 'https://google.com/search?q=private' });
-assert.match(mac.elements.get('primary').href, /-universal\.dmg/);
-assert.equal(new URL(mac.elements.get('primary').href).searchParams.get('source'), 'google_organic');
-assert.equal(mac.elements.get('download-frame').src, undefined, 'manual mode does not start a transfer');
-const mobile = run({ ua: 'iPhone', platform: 'iPhone' });
-assert.equal(mobile.elements.get('primary').href, 'https://gencatalog.app');
-assert.equal(mobile.elements.get('download-frame').src, undefined, 'mobile does not request a desktop installer');
-assert.equal(mac.api.downloadAttribution('', 'https://private.example.invalid/path?email=private').source, 'other_referral');
-assert.equal(mac.api.downloadAttribution('', 'https://constructor/').source, 'other_referral');
-assert(!JSON.stringify(mac.api.downloadAttribution('?source=__proto__', '')).includes('private'));
-console.log('Download privacy, source allowlist, checkout labels, Windows/Mac/mobile and manual handoff: PASS');
+
+check({}, 'direct');
+check({ search: '?source=extension-onboarding&channel=chrome_extension&surface=popup' },
+  'extension_onboarding', 'chrome_extension', 'extension_popup');
+for (const source of ['extension_onboarding', 'extension_verify', 'extension_popup']) {
+  check({ search: '?source=' + source + '&channel=private&surface=private&utm_term=private#private' },
+    source, 'chrome_extension', 'extension_popup');
+}
+for (const source of ['private@example.invalid', 'constructor', '__proto__', 'https://private.invalid/', 'extension_onboarding&source=direct', 'google_organic']) {
+  check({ search: '?source=' + source + '&email=private&utm_campaign=private' }, 'unknown');
+}
+check({ ua: 'Macintosh', platform: 'MacIntel', blocked: true }, 'direct');
+check({ ua: 'Macintosh', platform: 'MacIntel', search: '?manual=1&utm_content=private', referrer: 'https://www.google.com/search?q=private' }, 'google_organic', 'organic_search');
+check({ search: '?manual=1&surface=private', referrer: 'https://gencatalog.app/faq?email=private' }, 'website');
+check({ referrer: 'https://chatgpt.com/c/private' }, 'chatgpt_referral', 'ai_referral');
+check({ referrer: 'https://www.reddit.com/r/private' }, 'reddit_referral', 'referral');
+for (const referrer of ['https://constructor/', 'https://google.com.example.org/', 'https://private.invalid/path?email=private']) {
+  check({ referrer }, 'other_referral', 'referral');
+}
+for (const referrer of ['bad URL', 'file:///private', 'https://user:password@google.com/']) check({ referrer }, 'unknown');
+for (const [ua, platform, touch] of [['iPhone', 'iPhone', 5], ['iPad', 'iPad', 5], ['Macintosh', 'MacIntel', 5]]) {
+  for (const search of ['', '?manual=1&source=private']) {
+    const result = run({ ua, platform, touch, search, blocked: true });
+    assert.equal(result.primary, 'https://apps.apple.com/us/app/gencatalog/id6823370423');
+    assert.equal(result.secondary, '/mobile');
+    assert.equal(result.frame, undefined);
+  }
+}
+const android = run({ ua: 'Android', platform: 'Linux', touch: 5 });
+assert.equal(android.primary, 'https://gencatalog.app');
+assert.equal(android.frame, undefined);
+console.log('Download privacy, installer labels, manual mode and mobile handoff passed');
