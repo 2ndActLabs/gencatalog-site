@@ -1,3 +1,21 @@
+## 2026-12-23 09:04 EST — Public Chrome and desktop notes verified
+
+Website PR #136 merged as 6df5053ba3e635f9f5833c3045e171799519d13e.
+Production Pages and cache purge succeeded in Actions run 51350751052.
+A first response and one subsequent HTML check still saw inconsistent
+availability language while the public site updated. The final checks
+confirmed the December 23 date, exact store link and current instructions
+at the canonical release page, its .html redirect, www and a query URL.
+Live WebKit at 1280, 390 and 320 matched the edited copy and controls,
+with both anchor headings below navigation and no page errors or overflow.
+Checked the homepage, /get, sitemap, all four desktop feeds and the public
+Chrome listing again. Chrome 5.152.14 and desktop 5.16.124 are public.
+Merged site branches through #136 were removed after exact tip checks.
+See published-notes-live.log, published-notes-deploy.json and RELEASE.md in
+the paired GenCatalog-artifacts/2026-12-23/desktop-5.16.124/ directory.
+This record changes no customer-facing files. Preserve the separate
+pre-existing site checkout and other work.
+
 ## 2026-12-23 09:01 EST — Published Chrome listing reflected in site draft
 
 Replaced the upcoming marker with December 23, 2026, linked GenCatalog
