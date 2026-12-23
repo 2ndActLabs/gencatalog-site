@@ -1,3 +1,30 @@
+## 2026-12-23 09:46 EST — Published Venice Support and FAQ verified
+
+Site PR #138 passed checkout and Pages checks, then merged as
+772e78c5ba5ca15bc16c9d4bf1d6caae59743691. Verified both parents and
+the reviewed tree. Actions run 51359524319 confirmed production Pages and
+the cache purge for that commit. Retired the exact merged task branch.
+
+Checked /support#venice and /faq#venice on gencatalog.app. Both returned
+the approved visible copy and JSON-LD, including the five Venice answers,
+the Support section and the original breadcrumbs. Both Last-Modified dates
+and the matching entries in the 27-page sitemap are December 23. A first
+probe assumed the public GET would have an ETag. It did not, including on
+the unchanged release notes. Used the exposed Last-Modified validator.
+The previous dates returned 200 with updated content and the new dates
+returned 304. One compressed response briefly showed the old Support date.
+Plain and gzip responses and both .html and www redirects subsequently
+matched the published guidance and structured data for each page.
+
+Live Chromium and WebKit at 1280, 390 and 320 passed Support search,
+keyboard focus, release links, all five FAQ toggles, exact answer parity,
+the /support#venice-originals link, layout and page error checks. Reviewed
+the public mobile renders. No private profile or catalog was needed.
+Search engine recrawl timing is external. No product packages changed.
+Evidence in GenCatalog-artifacts/2026-12-23/venice-help/ includes
+help-deploy.json, live-http.log, live-variants.log, browser-live.log and
+screenshots. This verification entry changes DEVLOG.md only.
+
 ## 2026-12-23 09:40 EST — Venice guides and search data tested locally
 
 Compared shipped/extension/5.152.14 with the current extension sources.
